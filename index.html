@@ -4,12 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#101c2c">
+<meta name="app-version" content="3.5.4">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Jensen's Downfall">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>JENSEN'S DOWNFALL — Version 3.5.3</title>
+<title>JENSEN'S DOWNFALL — Version 3.5.4</title>
 <style>
 :root{color-scheme:dark;--navy:#111c2c;--navy2:#192a40;--panel:#1b2d42;--panel2:#243b54;--line:#3a5772;--ink:#f7fbff;--muted:#a9bfd3;--gold:#ffca66;--green:#73e6a8;--cyan:#62dff0;--red:#ff7583;--violet:#b8a2ff;--shadow:0 6px 20px #0007}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1522;color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}body{touch-action:manipulation}.app{position:relative;height:100dvh;height:100svh;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:6px;padding:calc(env(safe-area-inset-top) + 5px) 9px calc(env(safe-area-inset-bottom) + 7px);background:radial-gradient(ellipse at 50% -18%,#284b65 0,#14253a 43%,#0b1522 100%);overflow:hidden}
@@ -138,12 +140,23 @@ to{transform:scaleY(1.15);opacity:1}}
 @media(max-width:390px){.marketbar{height:25px}.marketlabel{font-size:7px;padding:0 6px}.ticker-track{gap:15px;animation-duration:56s}.ticker-item .sym,.ticker-item .quote{font-size:7px}.settings-row{padding:10px 8px}.settings-row .lang-control{min-width:112px}.settings-row .lang-control select{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.marketlabel,.ticker-track{animation:none!important}}
 
+
+.update-banner{position:fixed;z-index:10000;top:calc(env(safe-area-inset-top,0px) + 8px);left:50%;transform:translateX(-50%);width:min(calc(100vw - 18px),620px);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px 9px 13px;border:1px solid #8cebc0;border-radius:13px;background:linear-gradient(135deg,#193c49f5,#142a42f8);box-shadow:0 10px 34px #000b,0 0 18px #65e8a455;backdrop-filter:blur(12px);color:#f4fff9;font-size:11px;font-weight:850}
+.update-banner .update-copy{min-width:0;line-height:1.25}
+.update-banner .update-copy b{display:block;color:#9af0c1;font-size:10px;letter-spacing:.7px;margin-bottom:2px}
+.update-banner button{flex:0 0 auto;min-height:34px;padding:7px 11px;border:0;border-radius:9px;background:linear-gradient(135deg,#ffe18b,#ffad4d);color:#1b2b3b;font-size:10px;font-weight:1000;white-space:nowrap;box-shadow:0 2px 8px #0005}
+@media(max-width:390px){.update-banner{font-size:10px;padding:8px}.update-banner button{font-size:9px;padding:7px 8px}}
+
 </style>
 </head>
 <body>
+<div class="update-banner hidden" id="updateBanner" role="status" aria-live="polite">
+  <div class="update-copy"><b id="updateBannerTitle">UPDATE AVAILABLE</b><span id="updateBannerText">A new game version is ready.</span></div>
+  <button id="updateNowBtn" type="button">UPDATE NOW</button>
+</div>
 <main class="app" id="app">
   <header class="topbar">
-    <div class="brand"><div class="brandmark">JD</div><div class="brandtitle">JENSEN'S DOWNFALL<small id="brandSub">TOWER DEFENSE · V3.5.3</small></div></div>
+    <div class="brand"><div class="brandmark">JD</div><div class="brandtitle">JENSEN'S DOWNFALL<small id="brandSub">TOWER DEFENSE · V3.5.4</small></div></div>
     <div class="top-actions"><button class="iconbtn settings-trigger" id="settingsBtn" title="Einstellungen / Settings" aria-label="Einstellungen">⚙</button><button class="iconbtn" id="mapChangeBtn" title="Change map">MAP ▾</button></div>
   </header>
   <section class="stats">
@@ -218,6 +231,79 @@ to{transform:scaleY(1.15);opacity:1}}
 <script>
 (()=>{'use strict';
 
+const APP_VERSION='3.5.4';
+let swRegistration=null, updateAvailableVersion=null, updateCheckBusy=false, updateApplying=false;
+function freshReload(){
+  try{saveSession(true)}catch(e){}
+  const u=new URL(location.href);u.searchParams.set('jd-refresh',String(Date.now()));
+  location.replace(u.toString());
+}
+function showUpdateBanner(version){
+  updateAvailableVersion=version;
+  const de=lang==='de';
+  $('updateBannerTitle').textContent=de?'UPDATE VERFÜGBAR':'UPDATE AVAILABLE';
+  $('updateBannerText').textContent=de?`Version ${version} ist bereit.`:`Version ${version} is ready.`;
+  $('updateNowBtn').textContent=de?'JETZT AKTUALISIEREN':'UPDATE NOW';
+  $('updateBanner').classList.remove('hidden');
+}
+function waitForWaitingWorker(reg,timeout=8500){
+  if(reg.waiting)return Promise.resolve(reg.waiting);
+  return new Promise(resolve=>{
+    let done=false, interval=null, timer=null;
+    const finish=worker=>{if(done)return;done=true;if(interval)clearInterval(interval);if(timer)clearTimeout(timer);reg.removeEventListener('updatefound',watch);resolve(worker||null)};
+    const check=()=>{if(reg.waiting){finish(reg.waiting);return}const w=reg.installing;if(w&&w.state==='installed'&&navigator.serviceWorker.controller){finish(w);return}};
+    const watch=()=>{const w=reg.installing;if(w)w.addEventListener('statechange',check);check()};
+    reg.addEventListener('updatefound',watch);if(reg.installing)watch();
+    interval=setInterval(check,150);timer=setTimeout(()=>finish(reg.waiting),timeout);check();
+  });
+}
+async function applyAvailableUpdate(){
+  if(updateApplying)return;updateApplying=true;
+  const btn=$('updateNowBtn');if(btn){btn.disabled=true;btn.textContent=lang==='de'?'AKTUALISIERE …':'UPDATING …'}
+  try{saveSession(true)}catch(e){}
+  try{
+    if(swRegistration){
+      try{await swRegistration.update()}catch(e){}
+      const worker=await waitForWaitingWorker(swRegistration,8500);
+      if(worker){
+        await new Promise(resolve=>{
+          let finished=false;
+          const done=()=>{if(finished)return;finished=true;clearTimeout(timer);navigator.serviceWorker.removeEventListener('controllerchange',done);resolve()};
+          const timer=setTimeout(done,3500);
+          navigator.serviceWorker.addEventListener('controllerchange',done,{once:true});
+          worker.postMessage({type:'SKIP_WAITING'});
+        });
+      }
+    }
+  }catch(e){}
+  freshReload();
+}
+async function checkForAppUpdate(){
+  if(updateCheckBusy||!navigator.onLine)return;
+  updateCheckBusy=true;
+  try{
+    const url=new URL('version.json',document.baseURI);url.searchParams.set('check',String(Date.now()));
+    const response=await fetch(url.toString(),{cache:'no-store',credentials:'same-origin',headers:{'Cache-Control':'no-cache','Pragma':'no-cache'}});
+    if(!response.ok)throw new Error('version check unavailable');
+    const data=await response.json();
+    if(data&&data.version&&String(data.version)!==APP_VERSION){
+      showUpdateBanner(String(data.version));
+      if(swRegistration)swRegistration.update().catch(()=>{});
+    }else if(!updateApplying){
+      updateAvailableVersion=null;$('updateBanner').classList.add('hidden');
+    }
+  }catch(e){/* Offline or Pages is still deploying: retry on the next check. */}
+  finally{updateCheckBusy=false}
+}
+async function registerAppServiceWorker(){
+  if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
+  try{
+    swRegistration=await navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'});
+    // Ask the browser to compare sw.js with the latest deployed copy.
+    swRegistration.update().catch(()=>{});
+  }catch(e){/* The game remains playable even where service workers are unavailable. */}
+}
+
 // Keep the game canvas fixed on mobile: no pinch or double-tap browser zoom.
 const blockZoomGesture=e=>{if(e.cancelable)e.preventDefault()};
 ['gesturestart','gesturechange','gestureend'].forEach(type=>document.addEventListener(type,blockZoomGesture,{passive:false}));
@@ -287,7 +373,7 @@ function driftMarketTicker(){for(const d of marketData){d.value=Math.max(-5.4,Ma
 
 function applyLanguage(){
  document.documentElement.lang=lang;
- const staticMap={brandSub:'TOWER DEFENSE · V3.5.3',endEyebrow:'endReport',again:'playAgain',home:'changeMap',statCashLabel:'cash',statLivesLabel:'lives',statWaveLabel:'wave',statKillsLabel:'kills',menuMapHeading:'mapHeading',menuMapCount:'mapCount',heroStripTitle:'heroes',heroStripText:'heroText',menuIntro:'menuIntro',menuFoot:'menuFoot',settingsTitle:'settingsTitle',settingsLanguageLabel:'settingsLanguage',settingsLanguageHint:'settingsLanguageHint',settingsSoundLabel:'settingsSound',settingsSoundHint:'settingsSoundHint',settingsFaqBtn:'settingsFaq'};
+ const staticMap={brandSub:'TOWER DEFENSE · V3.5.4',endEyebrow:'endReport',again:'playAgain',home:'changeMap',statCashLabel:'cash',statLivesLabel:'lives',statWaveLabel:'wave',statKillsLabel:'kills',menuMapHeading:'mapHeading',menuMapCount:'mapCount',heroStripTitle:'heroes',heroStripText:'heroText',menuIntro:'menuIntro',menuFoot:'menuFoot',settingsTitle:'settingsTitle',settingsLanguageLabel:'settingsLanguage',settingsLanguageHint:'settingsLanguageHint',settingsSoundLabel:'settingsSound',settingsSoundHint:'settingsSoundHint',settingsFaqBtn:'settingsFaq'};
  for(const [id,key] of Object.entries(staticMap)){const e=$(id);if(!e)continue;e.textContent=id==='brandSub'?staticMap.brandSub:tr(key)}
  const st=$('start');if(st)st.textContent=tr('start');
  const r=$('resumeBtn');if(r)r.textContent=tr('resume');
@@ -590,17 +676,17 @@ document.querySelectorAll('.tower-card').forEach(b=>b.addEventListener('click',(
 $('languageSelect').value=lang;$('languageSelect').addEventListener('change',e=>setLanguage(e.target.value));
 $('settingsBtn').addEventListener('click',openSettings);$('menuSettingsBtn').addEventListener('click',openSettings);$('settingsClose').addEventListener('click',closeSettings);$('settingsOverlay').addEventListener('click',e=>{if(e.target===$('settingsOverlay'))closeSettings()});
 $('settingsFaqBtn').addEventListener('click',()=>openFAQ(true));$('faqBtn').addEventListener('click',()=>openFAQ(false));$('faqClose').addEventListener('click',closeFAQ);$('faqOverlay').addEventListener('click',e=>{if(e.target===$('faqOverlay'))closeFAQ()});
-$('soundBtn').addEventListener('click',toggleSound);$('resumeBtn').addEventListener('click',resumeGame);$('upPower').addEventListener('click',()=>upgrade('power'));$('upSpeed').addEventListener('click',()=>upgrade('speed'));$('upRange').addEventListener('click',()=>upgrade('range'));$('targetBtn').addEventListener('click',()=>{if(!selectedTower)return;const i=targetModes.indexOf(selectedTower.target);selectedTower.target=targetModes[(i+1)%targetModes.length];updateHud();toast(tr('target')+': '+tr(selectedTower.target==='FIRST'?'first':selectedTower.target==='STRONG'?'strong':'last'));saveSession(true)});$('abilityBtn').addEventListener('click',()=>activateAbility(selectedTower));$('sellBtn').addEventListener('click',sellTower);
+$('updateNowBtn').addEventListener('click',applyAvailableUpdate);$('soundBtn').addEventListener('click',toggleSound);$('resumeBtn').addEventListener('click',resumeGame);$('upPower').addEventListener('click',()=>upgrade('power'));$('upSpeed').addEventListener('click',()=>upgrade('speed'));$('upRange').addEventListener('click',()=>upgrade('range'));$('targetBtn').addEventListener('click',()=>{if(!selectedTower)return;const i=targetModes.indexOf(selectedTower.target);selectedTower.target=targetModes[(i+1)%targetModes.length];updateHud();toast(tr('target')+': '+tr(selectedTower.target==='FIRST'?'first':selectedTower.target==='STRONG'?'strong':'last'));saveSession(true)});$('abilityBtn').addEventListener('click',()=>activateAbility(selectedTower));$('sellBtn').addEventListener('click',sellTower);
 $('waveBtn').addEventListener('click',beginWave);$('autoBtn').addEventListener('click',()=>{autoEnabled=!autoEnabled;if(!autoEnabled){autoCountdown=0;setHint(tr('autoDisabled'))}else if(waveCleared&&wave<maps[mapIndex].waves&&!paused){autoCountdown=0;beginWave()}else{autoCountdown=0;setHint(tr('autoEnabled'))}sfx('tap');updateHud();saveSession(true)});$('speedBtn').addEventListener('click',()=>{gameSpeed=gameSpeed===5?1:gameSpeed+1;sfx('tap');updateHud();toast((lang==='de'?'SPIELTEMPO ':'GAME SPEED ')+gameSpeed+'×');saveSession(true)});$('pauseBtn').addEventListener('click',()=>{paused=!paused;if(paused){saveSession(true);sfx('save')}else{initAudio();sfx('tap')}setHint(paused?(lang==='de'?'Pause · Spielstand gespeichert.':'Paused · game saved.'):(lang==='de'?'Spiel fortgesetzt.':'Game resumed.'));updateHud();draw()});
 function openMenu(){if(mode==='game')saveSession(true);mode='menu';paused=false;autoCountdown=0;$('toast').classList.add('hidden');toastTimer=0;$('end').classList.add('hidden');$('menu').classList.remove('hidden');buildMapMenu();updateResumeButton();updateHud();draw()}
 $('start').addEventListener('click',startGame);$('again').addEventListener('click',startGame);$('home').addEventListener('click',openMenu);$('mapChangeBtn').addEventListener('click',()=>{if(mode==='game'&&(spawning||enemies.length)){toast(lang==='de'?'ERST MISSION BEENDEN ODER AUFGEBEN':'FINISH OR ABANDON THE MISSION FIRST');return}openMenu()});
 $('maps').innerHTML='';buildMapMenu();$('mapDetail').textContent=lang==='de'?maps[0].detailDe:maps[0].detailEn;$('mapWaveDetail').textContent=maps[0].waves+' '+tr('waves');
 function frame(ts){const realDt=Math.min(.045,Math.max(0,(ts-lastTime)/1000||0));lastTime=ts;if(mode==='game'&&!paused){if(autoEnabled&&waveCleared&&!spawning&&enemies.length===0&&wave<maps[mapIndex].waves)beginWave();gameUpdate(realDt*gameSpeed);if(mode==='game'&&autoEnabled&&waveCleared&&!spawning&&enemies.length===0&&wave<maps[mapIndex].waves)beginWave();saveSession(false)}draw();requestAnimationFrame(frame)}
 function testHook(){return{snapshot:()=>({mode,mapIndex,map:lang==='de'?maps[mapIndex].nameDe:maps[mapIndex].nameEn,wave,total:maps[mapIndex].waves,difficulty:lang==='de'?maps[mapIndex].difficultyDe:maps[mapIndex].difficultyEn,language:lang,limits:maps[mapIndex].maxPerType,path:maps[mapIndex].path,finalBossSpawned,finalBossDefeated,finalBossEscaped,cash,lives,kills,towers:towers.map(t=>({type:t.type,power:t.power,speed:t.speed,range:t.range,stats:getTowerStats(t),target:t.target})),enemies:enemies.length,enemyKinds:enemies.map(e=>e.kind),enemyStats:enemies.map(e=>({kind:e.kind,hp:e.hp,max:e.max,armor:e.armor,speed:e.speed})),airUnits:enemies.filter(e=>e.air).map(e=>e.kind),bossClasses:enemies.filter(e=>e.kind==='boss').map(e=>e.bossClass),finalBosses:enemies.filter(e=>e.finalBoss).map(e=>({class:e.bossClass,hp:e.hp,max:e.max,shield:e.shieldActive,air:e.air})),mapArt:art.map(a=>({complete:a.complete,width:a.naturalWidth})),spawning,autoEnabled,autoCountdown,gameSpeed,selected:!!selectedTower,soundEnabled,abilityEffects:abilityFx.map(fx=>fx.kind),activePointer:activeCanvasPointer}),forceWaveClear:()=>{spawning=false;spawnRemaining=0;normalRemaining=0;enemies=[];waveCleared=false;gameUpdate(.02)},chooseMap:setMap,startGame,beginWave,spawnEnemy,upgrade,activateAbility,placeAt:p=>handleCanvasRelease(p),selectTower:i=>{selectedTower=towers[i]||null;updateHud()},setCash:v=>{cash=v;updateHud()},setWave:v=>{wave=v;updateHud()},forceFinalBossKill:()=>{const b=enemies.find(e=>e.finalBoss);if(b){spawning=false;enemies=enemies.filter(e=>e===b);damageEnemy(b,b.hp*20,'#ffffff');gameUpdate(.02)}return testHook().snapshot()},forceFinalBossEscape:()=>{const b=enemies.find(e=>e.finalBoss);if(b){spawning=false;b.pathDistance=pathLength-.01;gameUpdate(.03)}return testHook().snapshot()},saveSession:()=>saveSession(true),resumeGame,openMenu,placementCheck,nearRoute,remainingForType,stats:getTowerStats,setLanguage,openFAQ,closeFAQ,tap:(x,y)=>{const r=canvas.getBoundingClientRect(),id=47,init={pointerId:id,pointerType:'touch',clientX:r.left+x*r.width,clientY:r.top+y*r.height,bubbles:true,cancelable:true};canvas.dispatchEvent(new PointerEvent('pointerdown',init));canvas.dispatchEvent(new PointerEvent('pointerup',init))}}}
-if(new URLSearchParams(location.search).has('test'))window.__JD_TEST__=testHook();
-document.addEventListener('visibilitychange',()=>{if(document.hidden){saveSession(true);if(audioCtx&&audioCtx.state==='running')audioCtx.suspend()}else if(soundEnabled&&mode==='game'&&!paused)initAudio()});
-window.addEventListener('pagehide',()=>saveSession(true));window.addEventListener('beforeunload',()=>saveSession(true));
-function boot(){resize();applyLanguage();buildMarketTicker();setMap(0);updateHud();updateSoundButtons();updateResumeButton();buildFAQ();window.setInterval(driftMarketTicker,5200);requestAnimationFrame(frame)}boot();
+if(new URLSearchParams(location.search).has('test'))window.__JD_TEST__={...testHook(),checkForAppUpdate,applyAvailableUpdate,registerAppServiceWorker,appVersion:APP_VERSION};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){saveSession(true);if(audioCtx&&audioCtx.state==='running')audioCtx.suspend()}else{if(soundEnabled&&mode==='game'&&!paused)initAudio();checkForAppUpdate()}});
+window.addEventListener('pagehide',()=>saveSession(true));window.addEventListener('beforeunload',()=>saveSession(true));window.addEventListener('pageshow',()=>checkForAppUpdate());window.addEventListener('focus',()=>checkForAppUpdate());
+function boot(){resize();applyLanguage();buildMarketTicker();setMap(0);updateHud();updateSoundButtons();updateResumeButton();buildFAQ();registerAppServiceWorker();checkForAppUpdate();window.setInterval(driftMarketTicker,5200);window.setInterval(checkForAppUpdate,30000);requestAnimationFrame(frame)}boot();
 })();
 </script>
 </body></html>
