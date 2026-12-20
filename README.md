@@ -1,30 +1,23 @@
-# JENSEN'S DOWNFALL — Version 3.3.0
+# JENSEN'S DOWNFALL — Version 3.4.0
 
-Mobile-first, bilingual tower-defense game.
+Mobile-first tower-defense game for iPhone/iOS and Android, with German and English language support.
 
-## Maps
-- **Map 1 — Wall Street:** 50 waves, normal difficulty, starting resources: 850 cash / 120 lives, up to 5 towers per hero type (15 total).
-- **Map 2 — Silicon Valley / Tech Corridor:** 100 waves, hard difficulty, starting resources: 780 cash / 105 lives, up to 4 towers per hero type (12 total).
+## Maps and final bosses
+- **Wall Street — Financial District:** 50 waves, normal difficulty, up to 5 towers per hero type. Final boss: **The Market Maker** (DE: Der Marktmaker).
+- **Silicon Valley — Tech Corridor:** 100 waves, hard difficulty, up to 4 towers per hero type. Final boss: **The Singularity** (DE: Die Singularität).
+- Enemy movement and placement exclusion use route centerlines traced to the visible roads in the supplied map artwork.
+- If any enemy reaches the exit during the final wave, the mission fails. Victory is only awarded after the map's unique final boss is defeated.
 
-## Difficulty and enemy systems
-- Enemy health scales non-linearly with each wave; Map 2 has a higher difficulty multiplier and more expensive upgrades.
-- Enemy groups get denser and faster as waves advance.
-- Ground agents follow the drawn road route; drones, helicopters and jets use animated airborne movement along the route.
-- Bosses appear every 10 waves, with Juggernaut, Shadow Director, Sky Commander and Iron Warlord variants.
-- Hacker units can temporarily disrupt nearby towers; heavy units have armor; runners and stealth agents have different movement profiles.
+## Gameplay
+- German / English FAQ and UI, switchable from the language dropdown.
+- Six upgrade levels: Power / Speed / Range (Stärke / Schnelligkeit / Reichweite).
+- Per-hero tower limits: 5 each on Wall Street, 4 each on Silicon Valley.
+- Agents, Runners, Heavy units, Hackers, Stealth, Drones, Helicopters and Jets.
+- Bosses every ten waves, with two map-specific animated final bosses. The Market Maker briefly jams nearby towers; The Singularity sends a wider AI disruption pulse.
+- Auto-wave, 1×–5× game speed, pause, sound, auto-save and resume.
 
-## Main systems
-- German / English language dropdown.
-- Six upgrade levels per path: Power / Speed / Range (Stärke / Schnelligkeit / Reichweite).
-- Per-hero tower limits with live counters and disabled selection when a type is capped.
-- Auto-wave, 1×–5× game speed, pause, sound effects, music, auto-save and resume.
-- Animated market ticker: NVIDIA, Tesla, Alphabet, Broadcom, Micron and Anthropic AI Watch. It displays company symbols, not live financial quotes.
-
-## Files
-- `index.html` — game and UI
-- `map_new_york.jpg` — Wall Street map
-- `map_silicon_valley.jpg` — Silicon Valley / Tech Corridor map
-- Character portraits, PWA icons and `manifest.json`
+## Market ticker
+The ticker shows abbreviated watchlist symbols (NVDA, TSLA, ANTH*, GOOGL, AVGO, MU) with simulated percentage movement. It is a visual game element, not live financial data; ANTH* is an Anthropic AI watch label, not a listed stock ticker.
 
 ## GitHub Pages
-Upload the contents of this folder to the repository root (`main`). `index.html` must stay in the root. Existing same-named files are replaced; new files are added. Older, unused map images from previous versions may remain in the repository but are not referenced by this build.
+Upload the contents of this folder to the repository root (`main`). `index.html` must stay in the root. Existing same-named files are replaced; new files are added.
