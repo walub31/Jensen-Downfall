@@ -1,4 +1,4 @@
-# JENSEN'S DOWNFALL — Version 3.5.2
+# JENSEN'S DOWNFALL — Version 3.5.3
 
 Mobile-first tower-defense game for iPhone/iOS and Android (Safari, Chrome and installable PWA), with German and English language support.
 
@@ -18,7 +18,7 @@ Mobile-first tower-defense game for iPhone/iOS and Android (Safari, Chrome and i
 - German / English switch, FAQ on the main menu and inside Settings.
 - Language, sound and FAQ controls are consolidated in the gear menu.
 - Localized mission reports: boss name, wave count, results and buttons follow the selected language.
-- Auto-wave, 1×–5× game speed, pause, autosave and resume.
+- Auto-wave starts the next wave immediately when the current wave ends (no inter-wave timer); 1×–5× game speed, pause, autosave and resume.
 - Enemy roster includes Agents, Runners, Heavy units, Hackers, Stealth, Drones, Helicopters and Jets.
 - Bosses every ten waves; two distinct final bosses.
 
@@ -30,8 +30,10 @@ Mobile-first tower-defense game for iPhone/iOS and Android (Safari, Chrome and i
 ## Upload to GitHub Pages
 Upload the contents of this folder to the repository root (`main`). Keep `index.html` in the root. Existing same-named files are replaced; new files are added. This package has a flat structure and no nested project folder.
 
-## Version 3.5.2
+## Version 3.5.3
 - Removed the “The Dark Market Presents” pre-title from the main menu; the game title stands on its own.
 - Replaced all visible hero full names with **Trump**, **Jensen**, and **Elon**.
 - Localized the full end-screen report, including its heading and both action buttons, in German and English.
 - Updated app and header version labels to 3.5.2.
+
+- Version 3.5.3: Auto-Wave no longer waits three seconds between waves; disabling Auto-Wave stops automatic continuation and returns control to the manual Start Wave button.
