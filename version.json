@@ -1,5 +1,5 @@
 {
-  "version": "3.5.20",
+  "version": "3.5.21",
   "name": "Jensen's Downfall",
-  "update": "V3.5.20 moves the version and copyright mark into the app's normal layout below the game controls, preventing overlap on iPhone screens. Gameplay, maps, tower limits, and menu fixes remain unchanged."
+  "update": "V3.5.21 moves the game-speed notification above the footer and shows the matching version and copyright line at the bottom of the main menu. Gameplay, maps, tower limits and existing controls remain unchanged."
 }
