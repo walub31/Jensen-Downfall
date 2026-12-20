@@ -1,5 +1,5 @@
 {
-  "version": "3.5.17",
+  "version": "3.5.18",
   "name": "Jensen's Downfall",
-  "update": "V3.5.17 hardens Resume Game and Start New Game on mobile PWAs with pointer/touch activation, click fallback, double-fire protection, and visible error recovery. All V3.5.16 gameplay rules remain unchanged."
+  "update": "V3.5.18 fixes mobile menu activation and starts the game loop immediately; service-worker registration and update checks are non-blocking. Adds persistent version watermark. All V3.5.17 gameplay rules remain unchanged."
 }

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#101c2c">
-<meta name="app-version" content="3.5.17">
+<meta name="app-version" content="3.5.18">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Jensen's Downfall">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>JENSEN'S DOWNFALL — Version 3.5.17</title>
+<title>JENSEN'S DOWNFALL — Version 3.5.18</title>
 <style>
 :root{color-scheme:dark;--navy:#111c2c;--navy2:#192a40;--panel:#1b2d42;--panel2:#243b54;--line:#3a5772;--ink:#f7fbff;--muted:#a9bfd3;--gold:#ffca66;--green:#73e6a8;--cyan:#62dff0;--red:#ff7583;--violet:#b8a2ff;--shadow:0 6px 20px #0007}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1522;color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}body{touch-action:manipulation}.app{position:relative;height:100dvh;height:100svh;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:6px;padding:calc(env(safe-area-inset-top) + 5px) 9px calc(env(safe-area-inset-bottom) + 7px);background:radial-gradient(ellipse at 50% -18%,#284b65 0,#14253a 43%,#0b1522 100%);overflow:hidden}
@@ -532,6 +532,17 @@ body{min-height:var(--jd-app-height,100dvh);}
   #menu .menu-tools button{min-height:30px !important}
 }
 
+
+/* V3.5.18 — fix menu visibility, keep buttons tappable, and show build watermark. */
+#menu{pointer-events:auto !important}
+#menu .menu-modal{pointer-events:auto !important}
+#menu .menu-start{position:relative !important;z-index:60 !important;pointer-events:auto !important}
+#menu .menu-start button{position:relative !important;z-index:61 !important;pointer-events:auto !important;touch-action:manipulation !important;-webkit-appearance:none;appearance:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+/* Critical: #menu display:flex!important has higher specificity than the generic .hidden rule. */
+#menu.hidden{display:none !important;visibility:hidden !important;pointer-events:none !important}
+#menu:not(.hidden){display:flex !important;visibility:visible !important;pointer-events:auto !important}
+.version-watermark{position:fixed;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 7px);height:8px;z-index:10001;text-align:center;pointer-events:none;color:#b9c9d8;font-size:7px;line-height:8px;letter-spacing:1px;font-weight:800;opacity:.46;text-shadow:0 1px 3px #000;white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -541,7 +552,7 @@ body{min-height:var(--jd-app-height,100dvh);}
 </div>
 <main class="app" id="app">
   <header class="topbar">
-    <div class="brand"><div class="brandmark">JD</div><div class="brandtitle">JENSEN'S DOWNFALL<small id="brandSub">TOWER DEFENSE · V3.5.17</small></div></div>
+    <div class="brand"><div class="brandmark">JD</div><div class="brandtitle">JENSEN'S DOWNFALL<small id="brandSub">TOWER DEFENSE · V3.5.18</small></div></div>
     <div class="top-actions"><button class="iconbtn settings-trigger" id="settingsBtn" title="Einstellungen / Settings" aria-label="Einstellungen">⚙</button><button class="iconbtn" id="mapChangeBtn" title="Change map">MAP ▾</button></div>
   </header>
   <section class="stats">
@@ -591,7 +602,7 @@ body{min-height:var(--jd-app-height,100dvh);}
       <div class="map-grid" id="maps"></div>
       <div class="map-details"><span id="mapDetail">Finanzdistrikt · Market Live</span><strong id="mapWaveDetail">20 WELLEN</strong></div>
       <div class="character-strip"><img src="trump_crop.png" alt=""><img src="jensen_crop.png" alt=""><img src="elon_crop.png" alt=""><span><b id="heroStripTitle">YOUR HEROES</b>Trump · Jensen · Elon<br><span id="heroStripText">Three heroes · individual weapons · unique abilities.</span></span></div>
-      <div class="menu-start"><button id="resumeBtn" class="resume-button hidden">SPIEL FORTSETZEN ↗</button><button type="button" id="start" data-menu-action="new-game">START NEW GAME ▶</button></div>
+      <div class="menu-start"><button type="button" id="resumeBtn" class="resume-button hidden" onclick="window.JD_MENU_ACTION && window.JD_MENU_ACTION('resume')">SPIEL FORTSETZEN ↗</button><button type="button" id="start" data-menu-action="new-game" onclick="window.JD_MENU_ACTION && window.JD_MENU_ACTION('new-game')">START NEW GAME ▶</button></div>
       <div class="menu-tools menu-tools-main"><button id="faqBtn">FAQ · HOW TO PLAY</button><button id="menuSettingsBtn">⚙ EINSTELLUNGEN</button></div>
       <div class="menu-foot" id="menuFoot">Original tower-defense world · 6 upgrade levels · boss agents · auto-save · sound · 1× to 5× speed</div>
     </div>
@@ -613,10 +624,11 @@ body{min-height:var(--jd-app-height,100dvh);}
   <div class="overlay hidden" id="end"><div class="modal"><div class="eyebrow" id="endEyebrow">MISSIONSBERICHT</div><h1 class="end-title" id="endTitle">MISSION BEENDET</h1><p class="subtitle" id="endText"></p><div class="menu-start"><button id="again">NOCHMAL SPIELEN</button><button id="home" class="iconbtn">KARTE WECHSELN</button></div></div></div>
   <div id="toast" class="toast hidden"></div>
 </main>
+<div class="version-watermark" aria-hidden="true">JENSEN’S DOWNFALL · V3.5.18</div>
 <script>
 (()=>{'use strict';
 
-const APP_VERSION='3.5.17';
+const APP_VERSION='3.5.18';
 let swRegistration=null, updateAvailableVersion=null, updateCheckBusy=false, updateApplying=false;
 function versionParts(value){
   const match=String(value||'').trim().match(/^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/);
@@ -838,7 +850,7 @@ function driftMarketTicker(){for(const d of marketData){d.value=Math.max(-5.4,Ma
 
 function applyLanguage(){
  document.documentElement.lang=lang;
- const staticMap={brandSub:'TOWER DEFENSE · V3.5.17',endEyebrow:'endReport',again:'playAgain',home:'changeMap',statCashLabel:'cash',statLivesLabel:'lives',statWaveLabel:'wave',statKillsLabel:'kills',menuMapHeading:'mapHeading',menuMapCount:'mapCount',heroStripTitle:'heroes',heroStripText:'heroText',menuIntro:'menuIntro',menuFoot:'menuFoot',settingsTitle:'settingsTitle',settingsLanguageLabel:'settingsLanguage',settingsLanguageHint:'settingsLanguageHint',settingsSoundLabel:'settingsSound',settingsSoundHint:'settingsSoundHint',settingsFaqBtn:'settingsFaq'};
+ const staticMap={brandSub:'TOWER DEFENSE · V3.5.18',endEyebrow:'endReport',again:'playAgain',home:'changeMap',statCashLabel:'cash',statLivesLabel:'lives',statWaveLabel:'wave',statKillsLabel:'kills',menuMapHeading:'mapHeading',menuMapCount:'mapCount',heroStripTitle:'heroes',heroStripText:'heroText',menuIntro:'menuIntro',menuFoot:'menuFoot',settingsTitle:'settingsTitle',settingsLanguageLabel:'settingsLanguage',settingsLanguageHint:'settingsLanguageHint',settingsSoundLabel:'settingsSound',settingsSoundHint:'settingsSoundHint',settingsFaqBtn:'settingsFaq'};
  for(const [id,key] of Object.entries(staticMap)){const e=$(id);if(!e)continue;e.textContent=id==='brandSub'?staticMap.brandSub:tr(key)}
  const st=$('start');if(st)st.textContent=tr('start');
  const r=$('resumeBtn');if(r)r.textContent=tr('resume');
@@ -1187,41 +1199,44 @@ document.addEventListener('pointerup',ev=>{
  updateHud();draw();
 },{passive:false});
 document.addEventListener('pointercancel',ev=>{if(activeHeroDrag&&ev.pointerId===activeHeroDrag.pointerId)clearHeroDrag()},{passive:true});
-// V3.5.17: robust touch + click activation for the two main-menu actions.
-// A per-button guard suppresses the synthetic click after touch without blocking
-// a quick switch from Start New Game to Resume Game (or the other way around).
-function bindMenuAction(id,action){
- const button=$(id);if(!button)return;
- let lastActivation=-1e9;
- const run=event=>{
-  const now=performance.now();
-  if(now-lastActivation<420)return;
-  lastActivation=now;
-  if(event){event.preventDefault();event.stopPropagation();}
-  try{
-   if(action==='new-game')startGame();
-   else if(action==='resume')resumeGame();
-  }catch(error){
-   console.error('Menu action failed:',action,error);
-   mode='menu';paused=true;
-   $('menu').classList.remove('hidden');
-   $('end').classList.add('hidden');
-   toast(lang==='de'?'Menüaktion fehlgeschlagen. Bitte erneut versuchen.':'Menu action failed. Please try again.');
-   try{updateResumeButton();updateHud();draw()}catch(e){}
-  }
- };
- button.type='button';button.disabled=false;button.style.pointerEvents='auto';
- button.addEventListener('pointerup',event=>{
-  if(event.pointerType!=='touch'&&event.pointerType!=='pen')return;
-  if(event.button!==undefined&&event.button!==0)return;
-  run(event);
- },{capture:true,passive:false});
- button.addEventListener('click',run,{capture:true});
+// V3.5.18: use the browser's native click activation for installed iOS/Android PWAs.
+// A tiny duplicate guard allows the inline fallback and JS listener to coexist safely.
+let lastMenuAction='',lastMenuActionAt=0;
+function runMenuAction(action){
+ const now=performance.now();
+ if(lastMenuAction===action&&now-lastMenuActionAt<450)return false;
+ lastMenuAction=action;lastMenuActionAt=now;
+ try{
+  if(action==='new-game'){
+   if(!$('start')||$('start').disabled)return false;
+   startGame();
+  }else if(action==='resume'){
+   if(!$('resumeBtn')||$('resumeBtn').disabled||$('resumeBtn').classList.contains('hidden'))return false;
+   resumeGame();
+  }else return false;
+  return true;
+ }catch(error){
+  console.error('Menu action failed:',action,error);
+  mode='menu';paused=true;
+  $('menu').classList.remove('hidden');$('end').classList.add('hidden');
+  toast(lang==='de'?'Menüaktion fehlgeschlagen. Bitte erneut versuchen.':'Menu action failed. Please try again.');
+  try{updateResumeButton();updateHud();draw()}catch(e){}
+  return false;
+ }
 }
-// Give the menu action row its own top hit layer and bind both activation paths.
-const menuActionRow=$('menu');if(menuActionRow){menuActionRow.style.pointerEvents='auto';}
-bindMenuAction('start','new-game');
-bindMenuAction('resumeBtn','resume');
+window.JD_MENU_ACTION=runMenuAction;
+for(const [id,action] of [['start','new-game'],['resumeBtn','resume']]){
+ const button=$(id);if(!button)continue;
+ button.type='button';button.disabled=false;button.style.pointerEvents='auto';
+ button.addEventListener('click',event=>{
+  event.preventDefault();
+  runMenuAction(action);
+ },{passive:false});
+ button.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();runMenuAction(action)}
+ });
+}
+const menuActionRow=$('menu');if(menuActionRow){menuActionRow.style.pointerEvents='auto'}
 
 $('languageSelect').value=lang;$('languageSelect').addEventListener('change',e=>setLanguage(e.target.value));
 $('settingsBtn').addEventListener('click',openSettings);$('menuSettingsBtn').addEventListener('click',openSettings);$('settingsClose').addEventListener('click',closeSettings);$('settingsOverlay').addEventListener('click',e=>{if(e.target===$('settingsOverlay'))closeSettings()});
@@ -1233,10 +1248,21 @@ $('again').addEventListener('click',startGame);$('home').addEventListener('click
 $('maps').innerHTML='';buildMapMenu();$('mapDetail').textContent=lang==='de'?maps[0].detailDe:maps[0].detailEn;$('mapWaveDetail').textContent=maps[0].waves+' '+tr('waves');
 function frame(ts){const realDt=Math.min(.045,Math.max(0,(ts-lastTime)/1000||0));lastTime=ts;if(mode==='game'&&!paused){if(autoEnabled&&waveCleared&&!spawning&&enemies.length===0&&wave<maps[mapIndex].waves)beginWave();gameUpdate(realDt*gameSpeed);if(mode==='game'&&autoEnabled&&waveCleared&&!spawning&&enemies.length===0&&wave<maps[mapIndex].waves)beginWave();saveSession(false)}draw();requestAnimationFrame(frame)}
 function testHook(){return{snapshot:()=>({mode,mapIndex,map:lang==='de'?maps[mapIndex].nameDe:maps[mapIndex].nameEn,wave,total:maps[mapIndex].waves,difficulty:lang==='de'?maps[mapIndex].difficultyDe:maps[mapIndex].difficultyEn,language:lang,limits:maps[mapIndex].maxPerType,path:maps[mapIndex].path,finalBossSpawned,finalBossDefeated,finalBossEscaped,cash,lives,kills,towers:towers.map(t=>({type:t.type,power:t.power,speed:t.speed,range:t.range,stats:getTowerStats(t),target:t.target})),enemies:enemies.length,enemyKinds:enemies.map(e=>e.kind),enemyStats:enemies.map(e=>({kind:e.kind,hp:e.hp,max:e.max,armor:e.armor,speed:e.speed})),airUnits:enemies.filter(e=>e.air).map(e=>e.kind),bossClasses:enemies.filter(e=>e.kind==='boss').map(e=>e.bossClass),finalBosses:enemies.filter(e=>e.finalBoss).map(e=>({class:e.bossClass,hp:e.hp,max:e.max,shield:e.shieldActive,air:e.air})),mapArt:art.map(a=>({complete:a.complete,width:a.naturalWidth})),spawning,autoEnabled,autoCountdown,gameSpeed,selected:!!selectedTower,soundEnabled,abilityEffects:abilityFx.map(fx=>fx.kind),activePointer:activeCanvasPointer,activeHeroDrag:activeHeroDrag?{type:activeHeroDrag.type,moved:activeHeroDrag.moved}:null,viewportHeight:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--jd-app-height'))||0}),forceWaveClear:()=>{spawning=false;spawnRemaining=0;normalRemaining=0;enemies=[];waveCleared=false;gameUpdate(.02)},chooseMap:setMap,startGame,beginWave,spawnEnemy,upgrade,activateAbility,placeAt:p=>handleCanvasRelease(p),selectTower:i=>{selectedTower=towers[i]||null;updateHud()},setCash:v=>{cash=v;updateHud()},setWave:v=>{wave=v;updateHud()},forceFinalBossKill:()=>{const b=enemies.find(e=>e.finalBoss);if(b){spawning=false;enemies=enemies.filter(e=>e===b);damageEnemy(b,b.hp*20,'#ffffff');gameUpdate(.02)}return testHook().snapshot()},forceFinalBossEscape:()=>{const b=enemies.find(e=>e.finalBoss);if(b){spawning=false;b.pathDistance=pathLength-.01;gameUpdate(.03)}return testHook().snapshot()},saveSession:()=>saveSession(true),resumeGame,openMenu,placementCheck,nearRoute,remainingForType,stats:getTowerStats,setLanguage,openFAQ,closeFAQ,tap:(x,y)=>{const r=canvas.getBoundingClientRect(),id=47,init={pointerId:id,pointerType:'touch',clientX:r.left+x*r.width,clientY:r.top+y*r.height,bubbles:true,cancelable:true};canvas.dispatchEvent(new PointerEvent('pointerdown',init));canvas.dispatchEvent(new PointerEvent('pointerup',init))}}}
-if(new URLSearchParams(location.search).has('test'))window.__JD_TEST__={...testHook(),checkForAppUpdate,applyAvailableUpdate,registerAppServiceWorker,appVersion:APP_VERSION};
+if(new URLSearchParams(location.search).has('test'))window.__JD_TEST__={...testHook(),checkForAppUpdate,applyAvailableUpdate,registerAppServiceWorker,appVersion:APP_VERSION,frameLoopStarted:()=>frameLoopStarted};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){saveSession(true);if(audioCtx&&audioCtx.state==='running')audioCtx.suspend()}else{if(soundEnabled&&mode==='game'&&!paused)initAudio();checkForAppUpdate()}});
 window.addEventListener('pagehide',()=>saveSession(true));window.addEventListener('beforeunload',()=>saveSession(true));window.addEventListener('pageshow',()=>checkForAppUpdate());window.addEventListener('focus',()=>checkForAppUpdate());
-async function boot(){resize();applyLanguage();buildMarketTicker();setMap(0);updateHud();updateSoundButtons();updateResumeButton();buildFAQ();await registerAppServiceWorker();await checkForAppUpdate();window.setInterval(driftMarketTicker,5200);window.setInterval(checkForAppUpdate,30000);requestAnimationFrame(frame)}boot();
+let frameLoopStarted=false;
+function startFrameLoop(){if(frameLoopStarted)return;frameLoopStarted=true;lastTime=performance.now();requestAnimationFrame(frame)}
+function boot(){
+ // The game becomes interactive immediately; network/cache checks must never block the game loop.
+ resize();applyLanguage();buildMarketTicker();setMap(0);updateHud();updateSoundButtons();updateResumeButton();buildFAQ();
+ startFrameLoop();
+ window.setInterval(driftMarketTicker,5200);
+ window.setInterval(()=>{checkForAppUpdate().catch(()=>{})},30000);
+ // PWA registration and update detection are background tasks, not startup prerequisites.
+ registerAppServiceWorker().then(()=>checkForAppUpdate()).catch(()=>{});
+}
+boot();
 })();
 </script>
 </body></html>
