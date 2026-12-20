@@ -1,5 +1,5 @@
 {
-  "version": "3.5.8",
+  "version": "3.5.9",
   "name": "Jensen's Downfall",
-  "update": "Restored per-hero tower capacity indicators as animated green/amber/red market candlesticks on the hero cards; tower limits remain enforced and decorative upgrade pips beneath placed heroes remain removed."
+  "update": "Hardened PWA update flow: waits for an installed waiting worker, verifies the activated controller version before reloading, never forces a reload if the update is not ready, ignores stale older version.json responses, and retains the previous runtime cache as offline fallback."
 }
