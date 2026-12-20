@@ -1,5 +1,5 @@
 {
-  "version": "3.5.19",
+  "version": "3.5.20",
   "name": "Jensen's Downfall",
-  "update": "V3.5.19 improves the bottom watermark spacing and adds a subtle copyright line. All V3.5.18 gameplay, maps, tower limits, and menu fixes remain unchanged."
+  "update": "V3.5.20 moves the version and copyright mark into the app's normal layout below the game controls, preventing overlap on iPhone screens. Gameplay, maps, tower limits, and menu fixes remain unchanged."
 }
