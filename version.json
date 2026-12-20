@@ -1,5 +1,5 @@
 {
-  "version": "3.5.10",
+  "version": "3.5.11",
   "name": "Jensen's Downfall",
-  "update": "FAQ button labels cleaned up: removed the redundant question-mark icon; German and English labels remain localized. Existing game, PWA update flow, maps and controls unchanged."
+  "update": "Responsive full-screen PWA layout now measures the installed device viewport; map cards display only map name, difficulty and wave count. Existing tower limits remain available in-game."
 }
