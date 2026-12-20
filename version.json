@@ -1,5 +1,5 @@
 {
-  "version": "3.5.16",
+  "version": "3.5.17",
   "name": "Jensen's Downfall",
-  "update": "V3.5.16 keeps Wall Street at five towers per hero type and increases Silicon Valley to ten each: up to 30 towers total. In-game counters, placement checks, and FAQ follow the selected map."
+  "update": "V3.5.17 hardens Resume Game and Start New Game on mobile PWAs with pointer/touch activation, click fallback, double-fire protection, and visible error recovery. All V3.5.16 gameplay rules remain unchanged."
 }

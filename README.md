@@ -1,4 +1,4 @@
-# JENSEN'S DOWNFALL — Version 3.5.16
+# JENSEN'S DOWNFALL — Version 3.5.17
 
 Mobile-first tower-defense game for iPhone/iOS and Android (Safari, Chrome and installable PWA), with German and English language support.
 
@@ -117,8 +117,14 @@ Restores per-hero placed/max tower counts on the three hero cards, shown as smal
 - Updated the German and English FAQ to state that both maps allow five towers per hero type.
 - Updated app version, service-worker cache namespace, and version.json to 3.5.15.
 
-## Version 3.5.16
+## Version 3.5.17
 - Wall Street remains limited to five towers per hero type (five Trump, five Jensen, five Elon; 15 total).
 - Silicon Valley now allows ten towers per hero type (ten Trump, ten Jensen, ten Elon; 30 total).
 - The in-game animated capacity indicators, placement validation, tower-card locking, and localized FAQ use the selected map's own limit.
-- Updated app version, service-worker cache namespace, and version.json to 3.5.16.
+- Updated app version, service-worker cache namespace, and version.json to 3.5.17.
+
+## V3.5.17 – Menu action recovery
+- Resume Game and Start New Game use touch/pointer activation plus click fallback.
+- Duplicate touch+click activation is suppressed.
+- Errors during menu actions are reported visibly and return to the menu instead of leaving a half-transitioned screen.
+- V3.5.16 tower limits remain: Wall Street 5 per hero, Silicon Valley 10 per hero.
