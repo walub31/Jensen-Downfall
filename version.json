@@ -1,5 +1,5 @@
 {
-  "version": "3.5.9",
+  "version": "3.5.10",
   "name": "Jensen's Downfall",
-  "update": "Hardened PWA update flow: waits for an installed waiting worker, verifies the activated controller version before reloading, never forces a reload if the update is not ready, ignores stale older version.json responses, and retains the previous runtime cache as offline fallback."
+  "update": "FAQ button labels cleaned up: removed the redundant question-mark icon; German and English labels remain localized. Existing game, PWA update flow, maps and controls unchanged."
 }
