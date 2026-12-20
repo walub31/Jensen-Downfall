@@ -2,10 +2,9 @@
   "name": "Jensen's Downfall",
   "short_name": "Jensen's Downfall",
   "start_url": "./",
-  "scope": "./",
   "display": "standalone",
   "background_color": "#0b1522",
-  "theme_color": "#111c2c",
+  "theme_color": "#101c2c",
   "orientation": "portrait",
   "icons": [
     {

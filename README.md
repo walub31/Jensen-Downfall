@@ -1,29 +1,30 @@
-# JENSEN'S DOWNFALL — THE DARK MARKET
+# JENSEN'S DOWNFALL — Version 3.3.0
 
-**Version 3.2.0** · Mobile-first Tower Defense · iPhone / Android Web
+Mobile-first, bilingual tower-defense game.
 
-## Vier Karten und Schwierigkeitsgrade
-- New York — The Ticker District: 20 Wellen · Einfach
-- Las Vegas — Bullrun City: 40 Wellen · Normal
-- Washington D.C. — Capitol Crash: 60 Wellen · Schwer
-- Florida — Rocket Coast: 80 Wellen · Experte
+## Maps
+- **Map 1 — Wall Street:** 50 waves, normal difficulty, starting resources: 850 cash / 120 lives, up to 5 towers per hero type (15 total).
+- **Map 2 — Silicon Valley / Tech Corridor:** 100 waves, hard difficulty, starting resources: 780 cash / 105 lives, up to 4 towers per hero type (12 total).
 
-## Gameplay
-- Drei spielbare Charakter-Türme: Donald Trump (Shockwave), Jensen Huang (GPU-Laser), Elon Musk (Raketen).
-- Platzierung auf freien Flächen mit grüner/roter Positionsvorschau, vergrößerten Touch-Trefferflächen und frei bleibender Straße.
-- Alle Bodengegner folgen der Straßenroute: Agenten, Runner, schwere Einheiten, Hacker, Stealth-Agenten und Juggernaut-Bosse.
-- Bosskämpfe alle fünf Wellen mit drei Boss-Klassen.
-- Sechs Upgrade-Stufen pro Pfad: Power erhöht Schaden, Speed erhöht Angriffsrate, Reichweite vergrößert den Schussradius.
-- Charakter-spezifische Waffenoptik und Spezialangriffe: Trump-Schockwelle, Jensen-Kettenlaser, Elon-Raketenhagel.
-- Zielprioritäten: First, Strong, Last; Verkauf mit 70% Rückerstattung.
-- Auto-Welle mit 3-Sekunden-Countdown, Pause und 1× bis 5× Geschwindigkeit.
-- Automatisches Speichern während des Spiels, bei Pause, beim Wechsel in den Hintergrund und beim Schließen; Fortsetzen im Hauptmenü.
-- Prozedurales Web-Audio: Hintergrundmusik, Menüsounds, Helden-Schüsse, Upgrades, Wellen, Treffer und Boss-Signale; im Menü und Spiel abschaltbar.
-- Animierter Markt-Ticker und Candlestick-Anzeige.
-- Mobiloptimierte Touch-Steuerung und vier eigenständige Kartenhintergründe.
+## Difficulty and enemy systems
+- Enemy health scales non-linearly with each wave; Map 2 has a higher difficulty multiplier and more expensive upgrades.
+- Enemy groups get denser and faster as waves advance.
+- Ground agents follow the drawn road route; drones, helicopters and jets use animated airborne movement along the route.
+- Bosses appear every 10 waves, with Juggernaut, Shadow Director, Sky Commander and Iron Warlord variants.
+- Hacker units can temporarily disrupt nearby towers; heavy units have armor; runners and stealth agents have different movement profiles.
 
-## Eigenständiges Design
-Genretypische Tower-Defense-Mechaniken dienen als Inspiration. Karten, Figuren, Grafiken, Texte und Benutzeroberfläche von Jensen's Downfall sind eigenständig gestaltet; keine Bloons-TD-Assets oder Original-Screenshots werden verwendet.
+## Main systems
+- German / English language dropdown.
+- Six upgrade levels per path: Power / Speed / Range (Stärke / Schnelligkeit / Reichweite).
+- Per-hero tower limits with live counters and disabled selection when a type is capped.
+- Auto-wave, 1×–5× game speed, pause, sound effects, music, auto-save and resume.
+- Animated market ticker: NVIDIA, Tesla, Alphabet, Broadcom, Micron and Anthropic AI Watch. It displays company symbols, not live financial quotes.
+
+## Files
+- `index.html` — game and UI
+- `map_new_york.jpg` — Wall Street map
+- `map_silicon_valley.jpg` — Silicon Valley / Tech Corridor map
+- Character portraits, PWA icons and `manifest.json`
 
 ## GitHub Pages
-Alle Dateien einschließlich `index.html` liegen im Repository-Hauptverzeichnis. Für GitHub Pages: Branch `main`, Ordner `/(root)`.
+Upload the contents of this folder to the repository root (`main`). `index.html` must stay in the root. Existing same-named files are replaced; new files are added. Older, unused map images from previous versions may remain in the repository but are not referenced by this build.
