@@ -1,4 +1,10 @@
-# JENSEN'S DOWNFALL — Version 3.5.24
+# JENSEN'S DOWNFALL — Version 3.5.25
+
+## Version 3.5.25
+- Replaced the yellow JD header badge with a compact NVIDIA-inspired green eye badge and NVIDIA wordmark, matching the approved reference layout.
+- Added a slim vertical divider between the NVIDIA badge and the game title.
+- Kept `TOWER DEFENSE` as the only subtitle in the header; the version number remains in the main-menu footer only.
+- Settings and map controls, market ticker, gameplay, maps, and the rest of the interface are unchanged.
 
 ## Version 3.5.24
 - Fixed the iPhone viewport-height issue that left a large unused area below the in-game controls.
