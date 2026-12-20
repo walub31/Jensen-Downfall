@@ -1,4 +1,4 @@
-# JENSEN'S DOWNFALL — Version 3.5.0
+# JENSEN'S DOWNFALL — Version 3.5.1
 
 Mobile-first tower-defense game for iPhone/iOS and Android (Safari, Chrome and installable PWA), with German and English language support.
 
@@ -29,3 +29,11 @@ Mobile-first tower-defense game for iPhone/iOS and Android (Safari, Chrome and i
 
 ## Upload to GitHub Pages
 Upload the contents of this folder to the repository root (`main`). Keep `index.html` in the root. Existing same-named files are replaced; new files are added. This package has a flat structure and no nested project folder.
+
+
+## Version 3.5.1
+- Victory report now names the defeated final boss.
+- Removed the visible SIM badge from the MARKET LIVE strip.
+- Tower placement is committed on pointer release, matching the final finger position.
+- Added distinct artillery, scanning, and short-lived robot-swarm impact effects.
+- Disabled pinch and double-tap browser zoom on mobile.
