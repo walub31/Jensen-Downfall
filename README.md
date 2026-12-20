@@ -1,4 +1,4 @@
-# JENSEN'S DOWNFALL — Version 3.5.18
+# JENSEN'S DOWNFALL — Version 3.5.19
 
 Mobile-first tower-defense game for iPhone/iOS and Android (Safari, Chrome and installable PWA), with German and English language support.
 
@@ -140,3 +140,10 @@ Restores per-hero placed/max tower counts on the three hero cards, shown as smal
 - Main menu actions now use native click activation with inline fallback.
 - Game animation loop starts immediately; service-worker registration and update checks run asynchronously and cannot block the game.
 - Added a small persistent V3.5.18 version watermark at the bottom of the app.
+
+
+## Version 3.5.19
+- Moved the persistent version watermark farther away from the bottom edge for clearer spacing.
+- Added a subtle centered copyright line: © 2026 JENSEN’S DOWNFALL.
+- Preserved all V3.5.18 gameplay, map settings, tower limits, and menu reliability fixes.
+- Updated app version metadata and service-worker cache namespace to 3.5.19.

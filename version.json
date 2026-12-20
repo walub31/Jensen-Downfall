@@ -1,5 +1,5 @@
 {
-  "version": "3.5.18",
+  "version": "3.5.19",
   "name": "Jensen's Downfall",
-  "update": "V3.5.18 fixes mobile menu activation and starts the game loop immediately; service-worker registration and update checks are non-blocking. Adds persistent version watermark. All V3.5.17 gameplay rules remain unchanged."
+  "update": "V3.5.19 improves the bottom watermark spacing and adds a subtle copyright line. All V3.5.18 gameplay, maps, tower limits, and menu fixes remain unchanged."
 }
