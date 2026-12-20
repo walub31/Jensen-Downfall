@@ -1,5 +1,5 @@
 {
-  "version": "3.5.4",
+  "version": "3.5.6",
   "name": "Jensen's Downfall",
-  "update": "Automatic update detection and one-tap refresh for the installed web app."
+  "update": "Removed hero tower-count badges; localized compact hero statistics in German and English; refreshed PWA update version and startup check."
 }

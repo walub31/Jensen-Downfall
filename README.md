@@ -1,4 +1,4 @@
-# JENSEN'S DOWNFALL — Version 3.5.4
+# JENSEN'S DOWNFALL — Version 3.5.6
 
 Mobile-first tower-defense game for iPhone/iOS and Android (Safari, Chrome and installable PWA), with German and English language support.
 
@@ -30,18 +30,29 @@ Mobile-first tower-defense game for iPhone/iOS and Android (Safari, Chrome and i
 ## Upload to GitHub Pages
 Upload the contents of this folder to the repository root (`main`). Keep `index.html` in the root. Existing same-named files are replaced; new files are added. This package has a flat structure and no nested project folder.
 
-## Version 3.5.4
+## Version 3.5.6
 - Removed the “The Dark Market Presents” pre-title from the main menu; the game title stands on its own.
 - Replaced all visible hero full names with **Trump**, **Jensen**, and **Elon**.
 - Localized the full end-screen report, including its heading and both action buttons, in German and English.
-- Updated app and header version labels to 3.5.2.
+- Updated app, header, service-worker and version-check labels to 3.5.5.
+- Auto-Wave starts the next wave immediately; disabling Auto-Wave returns control to the manual Start Wave button.
 
-- Version 3.5.4: Auto-Wave no longer waits three seconds between waves; disabling Auto-Wave stops automatic continuation and returns control to the manual Start Wave button.
 
-
-## PWA updates (Version 3.5.4)
+## PWA updates (Version 3.5.6)
 - Registers `sw.js` with `updateViaCache: none` and keeps the filename stable so browsers can discover changed worker code.
 - Checks `version.json` on launch, when the installed app returns to the foreground, and every 30 seconds while open.
 - Shows an in-app **Update available** notice; tapping it saves the game, activates the waiting worker, and reloads the app without manually closing/reopening the Home Screen app.
 - Uses network-first requests for the app shell and same-origin assets, with an offline fallback to previously fetched files. Version checks are never served from Cache Storage.
-- The first installation of this updater requires the new V3.5.4 page to be loaded once; after that, future updates are detected in-app.
+- The first installation of this updater requires the new V3.5.6 page to be loaded once; after that, future updates are detected in-app.
+
+## Responsive controls (Version 3.5.6)
+- Responsive viewport-height sizing using the live visual viewport for iOS Safari/PWA and Android Chrome.
+- Layout uses the available screen height and adapts across compact phones, large phones and tablets while respecting safe areas.
+- Heroes can be press-dragged directly from the selection cards onto a valid map build zone; the previous tap-to-select then tap-to-place method remains available.
+- Drag preview follows the finger and keeps the existing green/red placement validation.
+
+
+## Version 3.5.6
+- Removed the small tower-count badges beneath Trump, Jensen and Elon cards; map-specific tower limits remain enforced and are still exposed through accessible labels.
+- Localized selected-tower statistics: German uses SCHADEN / ATK-TEMPO / REICHWEITE; English uses DMG / ATK SPD / RANGE. Decimal formatting follows the selected language.
+- Updated app version, service-worker cache namespace and version.json to 3.5.6. Startup now awaits service-worker registration before the initial version check, making the in-app update prompt more reliable on installed Home Screen apps.

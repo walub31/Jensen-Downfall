@@ -1,7 +1,7 @@
 {
   "name": "Jensen's Downfall",
-  "short_name": "Jensen's Downfall",
-  "description": "Mobile tower defense featuring Trump, Jensen and Elon.",
+  "short_name": "JD Downfall",
+  "description": "Mobile tower defense game for iOS and Android.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
