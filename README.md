@@ -1,10 +1,10 @@
-# JENSEN'S DOWNFALL — Version 3.5.13
+# JENSEN'S DOWNFALL — Version 3.5.16
 
 Mobile-first tower-defense game for iPhone/iOS and Android (Safari, Chrome and installable PWA), with German and English language support.
 
 ## Maps
 - **Wall Street — Financial District:** 50 waves, normal difficulty, up to 5 towers per hero type. Final boss: **The Market Maker**.
-- **Silicon Valley — Tech Corridor:** 100 waves, hard difficulty, up to 4 towers per hero type. Final boss: **The Singularity**.
+- **Silicon Valley — Tech Corridor:** 100 waves, hard difficulty, up to 10 towers per hero type (30 total). Final boss: **The Singularity**.
 - Enemy movement follows the road centerline; placement is restricted to buildable areas beside the road.
 - The final boss must be defeated to win. If it reaches the exit, the mission is lost.
 
@@ -96,9 +96,29 @@ Restores per-hero placed/max tower counts on the three hero cards, shown as smal
 - Map cards continue to show only map name, difficulty and wave count; tower capacity limits remain enforced in-game.
 
 
-## Version 3.5.13
+## Version 3.5.14
 - Removed the descriptive sentence beneath the main title.
 - Removed the 'Choose your battlefield' heading and '2 maps' counter.
 - Removed the duplicate selected-map detail row and the bottom feature-summary footer.
 - Kept the two map cards with map name, difficulty, and wave count, plus the hero strip, Resume/Start buttons, FAQ and Settings.
-- Updated app version, service-worker cache namespace, and version.json to 3.5.13.
+- Updated app version, service-worker cache namespace, and version.json to 3.5.14.
+
+
+## V3.5.14
+- Viewport-aware app shell using the current available app height.
+- Main menu centered consistently on different phone sizes.
+- Responsive compact layout for short displays and two-column layout for landscape phones.
+- Safe-area support for notches and home indicators.
+
+
+## Version 3.5.15
+- Unified tower limits across both maps: each map allows up to five Trump towers, five Jensen towers, and five Elon towers (15 heroes total).
+- Updated in-game capacity indicators, placement validation, and tower-card locking through the shared per-map limit.
+- Updated the German and English FAQ to state that both maps allow five towers per hero type.
+- Updated app version, service-worker cache namespace, and version.json to 3.5.15.
+
+## Version 3.5.16
+- Wall Street remains limited to five towers per hero type (five Trump, five Jensen, five Elon; 15 total).
+- Silicon Valley now allows ten towers per hero type (ten Trump, ten Jensen, ten Elon; 30 total).
+- The in-game animated capacity indicators, placement validation, tower-card locking, and localized FAQ use the selected map's own limit.
+- Updated app version, service-worker cache namespace, and version.json to 3.5.16.

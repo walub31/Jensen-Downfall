@@ -1,5 +1,5 @@
 {
-  "version": "3.5.13",
+  "version": "3.5.16",
   "name": "Jensen's Downfall",
-  "update": "V3.5.13 removes the menu tagline, battlefield heading and map count, duplicated selected-map details, and the bottom feature footer for a cleaner main menu. Map cards, difficulty, wave counts, heroes, FAQ, and settings remain available."
+  "update": "V3.5.16 keeps Wall Street at five towers per hero type and increases Silicon Valley to ten each: up to 30 towers total. In-game counters, placement checks, and FAQ follow the selected map."
 }
