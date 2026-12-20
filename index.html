@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#101c2c">
-<meta name="app-version" content="3.5.6">
+<meta name="app-version" content="3.5.8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Jensen's Downfall">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>JENSEN'S DOWNFALL — Version 3.5.6</title>
+<title>JENSEN'S DOWNFALL — Version 3.5.8</title>
 <style>
 :root{color-scheme:dark;--navy:#111c2c;--navy2:#192a40;--panel:#1b2d42;--panel2:#243b54;--line:#3a5772;--ink:#f7fbff;--muted:#a9bfd3;--gold:#ffca66;--green:#73e6a8;--cyan:#62dff0;--red:#ff7583;--violet:#b8a2ff;--shadow:0 6px 20px #0007}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1522;color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}body{touch-action:manipulation}.app{position:relative;height:100dvh;height:100svh;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:6px;padding:calc(env(safe-area-inset-top) + 5px) 9px calc(env(safe-area-inset-bottom) + 7px);background:radial-gradient(ellipse at 50% -18%,#284b65 0,#14253a 43%,#0b1522 100%);overflow:hidden}
@@ -208,6 +208,64 @@ body{min-height:100dvh;}
 }
 
 
+
+/* V3.5.8 — visible tower capacity, styled like compact market candlesticks. */
+.tower-card{
+  display:grid;
+  grid-template-columns:clamp(28px,9vw,40px) minmax(0,1fr);
+  grid-template-rows:minmax(0,1fr) 12px;
+  align-items:center;
+  column-gap:6px;
+  row-gap:2px;
+  min-height:72px;
+  padding:6px 6px 5px;
+}
+.tower-card>img{grid-column:1;grid-row:1 / span 2;align-self:center}
+.tower-card>.tower-copy{grid-column:2;grid-row:1;display:block;min-width:0;align-self:end}
+.tower-card>.tower-copy b{font-size:9px}
+.tower-card>.tower-copy small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tower-card>.tower-capacity{
+  grid-column:2;grid-row:2;display:flex;align-items:center;gap:4px;
+  min-width:0;width:100%;height:11px;margin:0;padding:0 1px 0 0;
+}
+.tower-capacity .capacity-candles{display:flex;align-items:stretch;justify-content:flex-start;gap:2px;flex:1;min-width:0;height:10px;overflow:hidden}
+.tower-capacity .capacity-candle{position:relative;display:block;flex:1 1 5px;max-width:9px;min-width:3px;height:10px;opacity:.95}
+.tower-capacity .capacity-candle:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;transform:translateX(-50%);border-radius:2px;background:#61788b}
+.tower-capacity .capacity-candle:after{content:"";position:absolute;left:50%;top:3px;width:5px;height:4px;max-width:90%;transform:translateX(-50%);border-radius:1px;background:#40586b;border:1px solid #72899b;box-shadow:0 0 0 transparent}
+.tower-capacity .capacity-candle.filled:before{background:#70e5a5;box-shadow:0 0 4px #70e5a588}
+.tower-capacity .capacity-candle.filled:after{background:#31b978;border-color:#a1f2c5;box-shadow:0 0 6px #31b97888;animation:capacityCandlePulse 2.8s ease-in-out infinite}
+.tower-capacity .capacity-candle.filled:nth-child(2n):after{animation-delay:.22s}
+.tower-capacity .capacity-candle.filled:nth-child(3n):after{animation-delay:.46s}
+.tower-capacity .capacity-value{display:block;flex:0 0 auto;min-width:19px;margin:0;text-align:right;font-size:7px;line-height:1;font-weight:1000;letter-spacing:.1px;color:#a9f4c9;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tower-card.capacity-warning .capacity-candle.filled:before{background:#ffc36a}
+.tower-card.capacity-warning .capacity-candle.filled:after{background:#d99135;border-color:#ffe0a2;box-shadow:0 0 6px #e6a54499;animation-duration:1.55s}
+.tower-card.capacity-warning .capacity-candle.next:before{background:#ff858d;box-shadow:0 0 4px #ff858d99}
+.tower-card.capacity-warning .capacity-candle.next:after{background:#b94a5d;border-color:#ff9da5;animation:capacityNextPulse 1s ease-in-out infinite}
+.tower-card.capacity-warning .capacity-value{color:#ffd17d}
+.tower-card.limit-reached{opacity:.82;filter:none;border-color:#c45c6b;box-shadow:inset 0 0 12px #e14d5b22,0 0 8px #f15b6b33}
+.tower-card.limit-reached:before{background:#ff6578;box-shadow:0 0 8px #ff6578}
+.tower-card.limit-reached .capacity-candle.filled:before{background:#ff7583;box-shadow:0 0 5px #ff7583aa}
+.tower-card.limit-reached .capacity-candle.filled:after{background:#de4659;border-color:#ffadb5;box-shadow:0 0 7px #ff536688;animation:capacityNextPulse .9s ease-in-out infinite}
+.tower-card.limit-reached .capacity-value{color:#ff9aa4}
+@keyframes capacityCandlePulse{0%,100%{opacity:.78;transform:translateX(-50%) scaleY(.88)}50%{opacity:1;transform:translateX(-50%) scaleY(1.16)}}
+@keyframes capacityNextPulse{0%,100%{opacity:.55;filter:saturate(.8)}50%{opacity:1;filter:saturate(1.4);box-shadow:0 0 9px currentColor}}
+@media(max-width:360px){
+ .tower-card{grid-template-columns:26px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 11px;min-height:65px;padding:4px 4px 4px;column-gap:4px;row-gap:1px}
+ .tower-card>img{width:26px;height:26px;flex-basis:26px}
+ .tower-card>.tower-copy b{font-size:7.5px}
+ .tower-card>.tower-copy small{font-size:6px;margin-top:2px}
+ .tower-card>.tower-capacity{height:10px;gap:3px}
+ .tower-capacity .capacity-candles{height:9px;gap:1px}
+ .tower-capacity .capacity-value{font-size:6.5px;min-width:17px}
+}
+@media(min-width:650px){
+ .tower-card{grid-template-columns:46px minmax(0,1fr);grid-template-rows:minmax(0,1fr) 13px;min-height:78px}
+ .tower-card>.tower-copy b{font-size:12px}
+ .tower-card>.tower-copy small{font-size:9px}
+ .tower-capacity .capacity-value{font-size:8px;min-width:22px}
+}
+@media(prefers-reduced-motion:reduce){.tower-capacity .capacity-candle:after{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -235,9 +293,9 @@ body{min-height:100dvh;}
   </section>
   <section class="dock">
     <div class="tower-shop">
-      <button class="tower-card" data-tower="trump" style="--accent:#ff7f8e"><img src="trump_crop.png" alt="Trump"><span><b>TRUMP</b><small class="tower-role">Shockwave</small><small class="cost">$180</small></span></button>
-      <button class="tower-card" data-tower="jensen" style="--accent:#58dfb5"><img src="jensen_crop.png" alt="Jensen"><span><b>JENSEN</b><small class="tower-role">GPU Laser</small><small class="cost">$240</small></span></button>
-      <button class="tower-card" data-tower="elon" style="--accent:#ffc45e"><img src="elon_crop.png" alt="Elon"><span><b>ELON</b><small class="tower-role">Rockets</small><small class="cost">$300</small></span></button>
+      <button class="tower-card" data-tower="trump" style="--accent:#ff7f8e"><img src="trump_crop.png" alt="Trump"><span class="tower-copy"><b>TRUMP</b><small class="tower-role">Shockwave</small><small class="cost">$180</small></span><span class="tower-capacity" aria-hidden="true"><span class="capacity-candles"></span><small class="capacity-value">0/5</small></span></button>
+      <button class="tower-card" data-tower="jensen" style="--accent:#58dfb5"><img src="jensen_crop.png" alt="Jensen"><span class="tower-copy"><b>JENSEN</b><small class="tower-role">GPU Laser</small><small class="cost">$240</small></span><span class="tower-capacity" aria-hidden="true"><span class="capacity-candles"></span><small class="capacity-value">0/5</small></span></button>
+      <button class="tower-card" data-tower="elon" style="--accent:#ffc45e"><img src="elon_crop.png" alt="Elon"><span class="tower-copy"><b>ELON</b><small class="tower-role">Rockets</small><small class="cost">$300</small></span><span class="tower-capacity" aria-hidden="true"><span class="capacity-candles"></span><small class="capacity-value">0/5</small></span></button>
     </div>
     <div class="tower-panel">
       <div class="panel-head"><b id="selectedTitle">VERTEIDIGUNG AUSWÄHLEN</b><span id="selectedStats">Tippe einen Charakter und dann auf die Karte.</span></div>
@@ -292,7 +350,7 @@ body{min-height:100dvh;}
 <script>
 (()=>{'use strict';
 
-const APP_VERSION='3.5.6';
+const APP_VERSION='3.5.8';
 let swRegistration=null, updateAvailableVersion=null, updateCheckBusy=false, updateApplying=false;
 function freshReload(){
   try{saveSession(true)}catch(e){}
@@ -446,7 +504,7 @@ function driftMarketTicker(){for(const d of marketData){d.value=Math.max(-5.4,Ma
 
 function applyLanguage(){
  document.documentElement.lang=lang;
- const staticMap={brandSub:'TOWER DEFENSE · V3.5.6',endEyebrow:'endReport',again:'playAgain',home:'changeMap',statCashLabel:'cash',statLivesLabel:'lives',statWaveLabel:'wave',statKillsLabel:'kills',menuMapHeading:'mapHeading',menuMapCount:'mapCount',heroStripTitle:'heroes',heroStripText:'heroText',menuIntro:'menuIntro',menuFoot:'menuFoot',settingsTitle:'settingsTitle',settingsLanguageLabel:'settingsLanguage',settingsLanguageHint:'settingsLanguageHint',settingsSoundLabel:'settingsSound',settingsSoundHint:'settingsSoundHint',settingsFaqBtn:'settingsFaq'};
+ const staticMap={brandSub:'TOWER DEFENSE · V3.5.8',endEyebrow:'endReport',again:'playAgain',home:'changeMap',statCashLabel:'cash',statLivesLabel:'lives',statWaveLabel:'wave',statKillsLabel:'kills',menuMapHeading:'mapHeading',menuMapCount:'mapCount',heroStripTitle:'heroes',heroStripText:'heroText',menuIntro:'menuIntro',menuFoot:'menuFoot',settingsTitle:'settingsTitle',settingsLanguageLabel:'settingsLanguage',settingsLanguageHint:'settingsLanguageHint',settingsSoundLabel:'settingsSound',settingsSoundHint:'settingsSoundHint',settingsFaqBtn:'settingsFaq'};
  for(const [id,key] of Object.entries(staticMap)){const e=$(id);if(!e)continue;e.textContent=id==='brandSub'?staticMap.brandSub:tr(key)}
  const st=$('start');if(st)st.textContent=tr('start');
  const r=$('resumeBtn');if(r)r.textContent=tr('resume');
@@ -495,7 +553,7 @@ function drawTower(t){const h=heroes[t.type],level=t.power+t.speed+t.range,base=
  if(t.type==='elon'){const n=1+Math.floor(t.power/2)+Math.floor(t.range/3);for(let i=0;i<n;i++){let oy=(i-(n-1)/2)*8;roundRect(base-1,-3+oy,13,6,2,'#a74e39','#ffe2a4');ctx.fillStyle='#ffe09c';ctx.fillRect(base+7,-1+oy,6,2)}}
  ctx.restore();ctx.shadowBlur=0;
  if(t.range>0){ctx.strokeStyle=h.color+'bb';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(0,0,base+5+t.range*1.8,Math.PI*1.18,Math.PI*1.82);ctx.stroke()}
- for(let i=0;i<Math.min(18,level);i++){ctx.fillStyle=h.color;ctx.beginPath();ctx.arc(-17+(i%9)*4.2,base+8+Math.floor(i/9)*3,1.7,0,Math.PI*2);ctx.fill()}
+ // V3.5.8: restore visible per-hero build capacity as animated market candles on the hero cards; keep decorative pips under placed towers removed.
  if(t.power>=3||t.speed>=3||t.range>=3){ctx.strokeStyle=h.color;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(0,0,base+4,0,Math.PI*2);ctx.stroke()}
  if(selectedTower===t){ctx.strokeStyle='#fff0bb';ctx.lineWidth=1.5;ctx.setLineDash([5,4]);ctx.beginPath();ctx.arc(0,0,getTowerStats(t).range,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(0,0,3,0,Math.PI*2);ctx.fill()}
  ctx.restore()}
@@ -598,7 +656,7 @@ function updateHud(){const map=maps[mapIndex],total=map.waves;$('cash').textCont
  const t=selectedTower;const activeTower=!!t&&towers.includes(t);$('selectedTitle').textContent=activeTower?heroes[t.type].name.toUpperCase()+' · '+(t.power+t.speed+t.range)+'/18 '+(lang==='de'?'UPGRADES':'UPGRADES'):tr('selectDefense');if(activeTower){const s=getTowerStats(t),rateText=s.rate.toLocaleString(lang==='de'?'de-DE':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});$('selectedStats').textContent=tr('statDamage')+' '+s.damage.toFixed(0)+' · '+tr('statRate')+' '+rateText+'s · '+tr('statRange')+' '+s.range.toFixed(0)}else{$('selectedStats').textContent=selectedType?tr('heroSelected',{name:heroes[selectedType].name}):tr('tapHero')}
  for(const [id,path,label,detail] of [['upPower','power',tr('power'),tr('damage')],['upSpeed','speed',tr('speed'),tr('attackSpeed')],['upRange','range',tr('range'),tr('radius')]]){const btn=$(id),lv=activeTower?t[path]:0,cost=upgradeCosts[path][lv],afford=cash>=cost;btn.disabled=!activeTower||paused||lv>=6||!afford;const track='<span class="level-track">'+Array.from({length:6},(_,i)=>'<i class="'+(i<lv?'on':'')+'"></i>').join('')+'</span>';btn.innerHTML='<b>'+label+' · '+lv+'/6</b><em>'+(lv>=6?tr('max'):detail+' · $'+cost)+'</em>'+track}
  $('targetBtn').disabled=!activeTower||paused;$('targetBtn').textContent=tr('target')+': '+(activeTower?tr(t.target==='FIRST'?'first':t.target==='STRONG'?'strong':'last'):tr('first'));$('abilityBtn').disabled=!activeTower||paused||(t.power+t.speed+t.range<3)||t.abilityCd>0;$('abilityBtn').textContent=activeTower&&t.abilityCd>0?tr('cooldown',{n:Math.ceil(t.abilityCd)}):activeTower?tr('ability'+(t.type==='trump'?'Trump':t.type==='jensen'?'Jensen':'Elon')):tr('special');$('sellBtn').disabled=!activeTower||paused;$('sellBtn').textContent=activeTower?tr('sellValue',{n:Math.floor(t.invested*.7)}):tr('sell');
- document.querySelectorAll('.tower-card').forEach(b=>{const k=b.dataset.tower,count=towers.filter(t=>t.type===k).length,limit=map.maxPerType,remaining=limit-count;b.setAttribute('aria-label',heroes[k].name+' · '+(lang==='de'?'verfügbar':'available')+': '+remaining+'/'+limit);b.title=heroes[k].name+' · '+(lang==='de'?'Turmlimit':'tower limit')+': '+limit;b.classList.toggle('selected',!!selectedType&&selectedType===k);b.classList.toggle('limit-reached',remaining<=0);b.disabled=mode==='game'&&remaining<=0&&selectedType!==k});
+ document.querySelectorAll('.tower-card').forEach(b=>{const k=b.dataset.tower,count=towers.filter(t=>t.type===k).length,limit=map.maxPerType,remaining=limit-count,meter=b.querySelector('.tower-capacity'),bars=meter&&meter.querySelector('.capacity-candles'),value=meter&&meter.querySelector('.capacity-value');if(bars){bars.innerHTML=Array.from({length:limit},(_,i)=>{const filled=i<count,cls=filled?(remaining===0?'filled full':remaining===1?'filled warning':'filled'):(remaining===1&&i===count?'next':'empty');return '<i class="capacity-candle '+cls+'" style="--candle-index:'+i+'"></i>'}).join('')}if(value)value.textContent=count+'/'+limit;b.setAttribute('aria-label',heroes[k].name+' · '+(lang==='de'?'gesetzt':'placed')+': '+count+'/'+limit);b.title=heroes[k].name+' · '+(lang==='de'?'Türme gesetzt':'towers placed')+': '+count+'/'+limit;b.classList.toggle('selected',!!selectedType&&selectedType===k);b.classList.toggle('capacity-warning',remaining===1);b.classList.toggle('limit-reached',remaining<=0);b.disabled=mode==='game'&&remaining<=0&&selectedType!==k});
 }
 function setMap(i){mapIndex=Math.max(0,Math.min(maps.length-1,i));menuMapIndex=mapIndex;rebuildPath();$('mapName').textContent=lang==='de'?maps[mapIndex].nameDe:maps[mapIndex].nameEn;$('mapDetail').textContent=lang==='de'?maps[mapIndex].detailDe:maps[mapIndex].detailEn;$('mapWaveDetail').textContent=maps[mapIndex].waves+' '+tr('waves');document.querySelectorAll('.map-card').forEach(b=>b.classList.toggle('selected',Number(b.dataset.map)===mapIndex));updateHud();draw()}
 function buildMapMenu(){$('maps').innerHTML=maps.map((m,i)=>'<button class="map-card '+(i===mapIndex?'selected':'')+'" data-map="'+i+'" style="background-image:url('+m.image+')"><span class="mapcopy"><b>'+(lang==='de'?m.nameDe:m.nameEn)+'</b><small>'+(lang==='de'?m.descDe:m.descEn)+'</small><span class="difficulty">'+(lang==='de'?m.difficultyDe:m.difficultyEn)+'</span><em>'+m.waves+' '+tr('waves')+' · '+(lang==='de'?'MAX. ':'MAX ')+m.maxPerType+' / '+(lang==='de'?'JE HELD':'PER HERO')+'</em></span></button>').join('');document.querySelectorAll('.map-card').forEach(b=>b.addEventListener('click',()=>setMap(Number(b.dataset.map))))}
