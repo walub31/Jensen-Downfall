@@ -1,5 +1,5 @@
 {
-  "version": "3.5.21",
+  "version": "3.5.22",
   "name": "Jensen's Downfall",
-  "update": "V3.5.21 moves the game-speed notification above the footer and shows the matching version and copyright line at the bottom of the main menu. Gameplay, maps, tower limits and existing controls remain unchanged."
+  "update": "V3.5.22 removes version and copyright from gameplay, keeps the game-speed notification, and stacks the version and copyright on separate lines in the main menu. Gameplay, maps, tower limits and existing controls remain unchanged."
 }
