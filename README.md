@@ -1,4 +1,11 @@
-# JENSEN'S DOWNFALL — Version 3.5.23
+# JENSEN'S DOWNFALL — Version 3.5.24
+
+## Version 3.5.24
+- Fixed the iPhone viewport-height issue that left a large unused area below the in-game controls.
+- The app shell is now anchored to both the top and bottom of the webview instead of depending on a JavaScript height measurement that could be too short.
+- Safe-area padding for the status bar and home indicator remains respected; the arena expands into the newly available height.
+- Toast notifications remain absolutely positioned and do not shift the layout.
+- Main-menu-only version and copyright display remains unchanged.
 
 ## Version 3.5.23
 - Restored the game notification as an absolutely positioned overlay outside the flex layout; showing or hiding a toast no longer resizes or shifts the playfield.

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#101c2c">
-<meta name="app-version" content="3.5.23">
+<meta name="app-version" content="3.5.24">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Jensen's Downfall">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>JENSEN'S DOWNFALL — Version 3.5.23</title>
+<title>JENSEN'S DOWNFALL — Version 3.5.24</title>
 <style>
 :root{color-scheme:dark;--navy:#111c2c;--navy2:#192a40;--panel:#1b2d42;--panel2:#243b54;--line:#3a5772;--ink:#f7fbff;--muted:#a9bfd3;--gold:#ffca66;--green:#73e6a8;--cyan:#62dff0;--red:#ff7583;--violet:#b8a2ff;--shadow:0 6px 20px #0007}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1522;color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}body{touch-action:manipulation}.app{position:relative;height:100dvh;height:100svh;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:6px;padding:calc(env(safe-area-inset-top) + 5px) 9px calc(env(safe-area-inset-bottom) + 7px);background:radial-gradient(ellipse at 50% -18%,#284b65 0,#14253a 43%,#0b1522 100%);overflow:hidden}
@@ -541,7 +541,7 @@ body{min-height:var(--jd-app-height,100dvh);}
 /* Critical: #menu display:flex!important has higher specificity than the generic .hidden rule. */
 #menu.hidden{display:none !important;visibility:hidden !important;pointer-events:none !important}
 #menu:not(.hidden){display:flex !important;visibility:visible !important;pointer-events:auto !important}
-/* V3.5.23 — notifications float above the layout and never resize the playfield. */
+/* V3.5.24 — notifications float above the layout and never resize the playfield. */
 .toast{
   position:absolute !important;
   left:50% !important;
@@ -591,6 +591,18 @@ body{min-height:var(--jd-app-height,100dvh);}
   #menu .menu-version-watermark{grid-column:1 / -1;grid-row:5;align-self:end;margin:0 2px 1px !important}
 }
 
+
+/* V3.5.24 — use the complete iPhone webview height, independent of JS viewport measurements.
+   The previous fixed height variable could be shorter than the real display and leave
+   a large unused strip below the game. Pinning both edges lets the arena flex into it. */
+.app{
+  top:0 !important;
+  bottom:0 !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:none !important;
+}
+
 </style>
 </head>
 <body>
@@ -600,7 +612,7 @@ body{min-height:var(--jd-app-height,100dvh);}
 </div>
 <main class="app" id="app">
   <header class="topbar">
-    <div class="brand"><div class="brandmark">JD</div><div class="brandtitle">JENSEN'S DOWNFALL<small id="brandSub">TOWER DEFENSE · V3.5.23</small></div></div>
+    <div class="brand"><div class="brandmark">JD</div><div class="brandtitle">JENSEN'S DOWNFALL<small id="brandSub">TOWER DEFENSE · V3.5.24</small></div></div>
     <div class="top-actions"><button class="iconbtn settings-trigger" id="settingsBtn" title="Einstellungen / Settings" aria-label="Einstellungen">⚙</button><button class="iconbtn" id="mapChangeBtn" title="Change map">MAP ▾</button></div>
   </header>
   <section class="stats">
@@ -652,7 +664,7 @@ body{min-height:var(--jd-app-height,100dvh);}
       <div class="character-strip"><img src="trump_crop.png" alt=""><img src="jensen_crop.png" alt=""><img src="elon_crop.png" alt=""><span><b id="heroStripTitle">YOUR HEROES</b>Trump · Jensen · Elon<br><span id="heroStripText">Three heroes · individual weapons · unique abilities.</span></span></div>
       <div class="menu-start"><button type="button" id="resumeBtn" class="resume-button hidden" onclick="window.JD_MENU_ACTION && window.JD_MENU_ACTION('resume')">SPIEL FORTSETZEN ↗</button><button type="button" id="start" data-menu-action="new-game" onclick="window.JD_MENU_ACTION && window.JD_MENU_ACTION('new-game')">START NEW GAME ▶</button></div>
       <div class="menu-tools menu-tools-main"><button id="faqBtn">FAQ · HOW TO PLAY</button><button id="menuSettingsBtn">⚙ EINSTELLUNGEN</button></div>
-      <div class="menu-version-watermark" aria-label="Game version and copyright"><span class="version-line">JENSEN’S DOWNFALL · V3.5.23</span><span class="copyright-line">© 2026 JENSEN’S DOWNFALL</span></div>
+      <div class="menu-version-watermark" aria-label="Game version and copyright"><span class="version-line">JENSEN’S DOWNFALL · V3.5.24</span><span class="copyright-line">© 2026 JENSEN’S DOWNFALL</span></div>
       <div class="menu-foot" id="menuFoot">Original tower-defense world · 6 upgrade levels · boss agents · auto-save · sound · 1× to 5× speed</div>
     </div>
   </div>
@@ -676,7 +688,7 @@ body{min-height:var(--jd-app-height,100dvh);}
 <script>
 (()=>{'use strict';
 
-const APP_VERSION='3.5.23';
+const APP_VERSION='3.5.24';
 let swRegistration=null, updateAvailableVersion=null, updateCheckBusy=false, updateApplying=false;
 function versionParts(value){
   const match=String(value||'').trim().match(/^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/);
@@ -898,7 +910,7 @@ function driftMarketTicker(){for(const d of marketData){d.value=Math.max(-5.4,Ma
 
 function applyLanguage(){
  document.documentElement.lang=lang;
- const staticMap={brandSub:'TOWER DEFENSE · V3.5.23',endEyebrow:'endReport',again:'playAgain',home:'changeMap',statCashLabel:'cash',statLivesLabel:'lives',statWaveLabel:'wave',statKillsLabel:'kills',menuMapHeading:'mapHeading',menuMapCount:'mapCount',heroStripTitle:'heroes',heroStripText:'heroText',menuIntro:'menuIntro',menuFoot:'menuFoot',settingsTitle:'settingsTitle',settingsLanguageLabel:'settingsLanguage',settingsLanguageHint:'settingsLanguageHint',settingsSoundLabel:'settingsSound',settingsSoundHint:'settingsSoundHint',settingsFaqBtn:'settingsFaq'};
+ const staticMap={brandSub:'TOWER DEFENSE · V3.5.24',endEyebrow:'endReport',again:'playAgain',home:'changeMap',statCashLabel:'cash',statLivesLabel:'lives',statWaveLabel:'wave',statKillsLabel:'kills',menuMapHeading:'mapHeading',menuMapCount:'mapCount',heroStripTitle:'heroes',heroStripText:'heroText',menuIntro:'menuIntro',menuFoot:'menuFoot',settingsTitle:'settingsTitle',settingsLanguageLabel:'settingsLanguage',settingsLanguageHint:'settingsLanguageHint',settingsSoundLabel:'settingsSound',settingsSoundHint:'settingsSoundHint',settingsFaqBtn:'settingsFaq'};
  for(const [id,key] of Object.entries(staticMap)){const e=$(id);if(!e)continue;e.textContent=id==='brandSub'?staticMap.brandSub:tr(key)}
  const st=$('start');if(st)st.textContent=tr('start');
  const r=$('resumeBtn');if(r)r.textContent=tr('resume');

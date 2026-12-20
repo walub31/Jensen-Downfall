@@ -1,5 +1,5 @@
 {
-  "version": "3.5.23",
+  "version": "3.5.24",
   "name": "Jensen's Downfall",
-  "update": "V3.5.23 restores the game notification as an absolutely positioned overlay. Game Speed and all other toast messages no longer take part in the app flex layout, so showing or hiding a message does not resize or shift the playfield. Version and copyright remain exclusively in the main menu."
+  "update": "V3.5.24 fixes the iPhone app shell height: the game now stretches from the top to the bottom of the actual webview using top/bottom anchoring rather than a potentially undersized JavaScript viewport-height value. Safe-area insets remain respected, and the arena expands to use the previously unused lower screen area."
 }
