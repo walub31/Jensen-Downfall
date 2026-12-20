@@ -1,5 +1,5 @@
 {
-  "version": "3.5.11",
+  "version": "3.5.12",
   "name": "Jensen's Downfall",
-  "update": "Responsive full-screen PWA layout now measures the installed device viewport; map cards display only map name, difficulty and wave count. Existing tower limits remain available in-game."
+  "update": "V3.5.12 fixes full-height iOS/Android layout by stretching the app shell to the actual webview viewport, makes the map menu fit and scroll safely without clipping the footer, and keeps map cards focused on map, difficulty and wave count."
 }

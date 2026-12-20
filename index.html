@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#101c2c">
-<meta name="app-version" content="3.5.11">
+<meta name="app-version" content="3.5.12">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Jensen's Downfall">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>JENSEN'S DOWNFALL — Version 3.5.11</title>
+<title>JENSEN'S DOWNFALL — Version 3.5.12</title>
 <style>
 :root{color-scheme:dark;--navy:#111c2c;--navy2:#192a40;--panel:#1b2d42;--panel2:#243b54;--line:#3a5772;--ink:#f7fbff;--muted:#a9bfd3;--gold:#ffca66;--green:#73e6a8;--cyan:#62dff0;--red:#ff7583;--violet:#b8a2ff;--shadow:0 6px 20px #0007}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1522;color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}body{touch-action:manipulation}.app{position:relative;height:100dvh;height:100svh;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:6px;padding:calc(env(safe-area-inset-top) + 5px) 9px calc(env(safe-area-inset-bottom) + 7px);background:radial-gradient(ellipse at 50% -18%,#284b65 0,#14253a 43%,#0b1522 100%);overflow:hidden}
@@ -272,6 +272,90 @@ body{min-height:100dvh;}
 }
 @media(prefers-reduced-motion:reduce){.tower-capacity .capacity-candle:after{animation:none!important}}
 
+
+/* V3.5.12 — true full-webview sizing and menu fit for iOS/Android */
+.app{
+  position:fixed !important;
+  top:0 !important; right:0 !important; bottom:0 !important; left:0 !important;
+  width:100% !important; max-width:900px !important;
+  height:auto !important; min-height:0 !important; max-height:none !important;
+  margin-left:auto !important; margin-right:auto !important;
+  padding-top:calc(env(safe-area-inset-top,0px) + 4px) !important;
+  padding-bottom:calc(env(safe-area-inset-bottom,0px) + 5px) !important;
+  overflow:hidden !important;
+}
+#menu{
+  inset:0 !important;
+  min-height:0 !important;
+  padding:clamp(5px,1.0dvh,10px) max(7px,env(safe-area-inset-right,0px)) clamp(5px,1.0dvh,10px) max(7px,env(safe-area-inset-left,0px)) !important;
+  overflow:hidden !important;
+  align-items:stretch !important;
+}
+#menu .menu-modal{
+  width:min(100%,640px) !important;
+  height:auto !important;
+  min-height:0 !important;
+  max-height:100% !important;
+  flex:1 1 auto !important;
+  justify-content:space-between !important;
+  gap:clamp(4px,.7dvh,8px) !important;
+  padding:clamp(9px,2.1vw,17px) !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  overscroll-behavior:contain;
+  scrollbar-width:none;
+}
+#menu .menu-modal::-webkit-scrollbar{display:none}
+#menu .menu-hero{
+  min-height:clamp(112px,17dvh,176px) !important;
+  max-height:22dvh;
+  flex:0 0 auto;
+  margin-bottom:0 !important;
+  padding:clamp(12px,2.3dvh,22px) clamp(13px,3.2vw,22px) !important;
+}
+#menu .menu-hero h1{font-size:clamp(29px,7.8vw,47px) !important;margin:7px 0 5px !important}
+#menu .menu-hero p{font-size:clamp(9px,2.5vw,12px) !important;line-height:1.35 !important}
+#menu .menu-heading{flex:0 0 auto;margin:2px 2px 0 !important}
+#menu .map-grid{flex:0 0 auto;gap:clamp(6px,1.4vw,9px) !important}
+#menu .map-card{height:clamp(102px,16dvh,148px) !important;flex:0 0 auto}
+#menu .map-card .mapcopy{left:7px;right:7px;bottom:6px}
+#menu .map-card b{font-size:clamp(9px,2.5vw,12px) !important;line-height:1.05}
+#menu .map-card .difficulty{font-size:clamp(6px,1.6vw,8px) !important;margin-top:3px;padding:2px 4px}
+#menu .map-card em{font-size:clamp(8px,2vw,10px) !important;margin-top:3px}
+#menu .character-strip{flex:0 0 auto;margin-top:0 !important;padding:clamp(6px,1.2dvh,9px) 8px !important;gap:7px !important}
+#menu .character-strip img{width:clamp(31px,8vw,43px) !important;height:clamp(31px,8vw,43px) !important;flex:0 0 auto}
+#menu .character-strip span{font-size:clamp(7px,1.8vw,9px) !important}
+#menu .character-strip b{font-size:clamp(8px,2vw,10px) !important}
+#menu .menu-start{flex:0 0 auto;margin-top:0 !important;gap:6px !important}
+#menu .menu-start button{min-height:clamp(42px,6dvh,54px) !important;padding:7px 6px !important;font-size:clamp(9px,2.5vw,12px) !important}
+#menu .menu-tools{flex:0 0 auto;margin-top:0 !important;gap:6px !important}
+#menu .menu-tools button{min-height:clamp(34px,4.6dvh,42px) !important;padding:6px 6px !important;font-size:clamp(8px,2vw,10px) !important}
+#menu .menu-foot{flex:0 0 auto;margin-top:0 !important;font-size:clamp(6px,1.7vw,8px) !important;line-height:1.3 !important;padding:0 2px 2px}
+@media(max-height:740px){
+  #menu .menu-modal{justify-content:flex-start !important;gap:5px !important}
+  #menu .menu-hero{min-height:clamp(98px,15dvh,125px) !important;max-height:18dvh}
+  #menu .map-card{height:clamp(88px,14dvh,112px) !important}
+  #menu .character-strip img{width:30px !important;height:30px !important}
+  #menu .menu-start button{min-height:39px !important}
+  #menu .menu-tools button{min-height:32px !important}
+}
+@media(max-width:360px){
+  #menu .menu-modal{padding:8px !important;gap:5px !important}
+  #menu .menu-hero{min-height:105px !important}
+  #menu .map-card{height:100px !important}
+  #menu .character-strip{gap:5px !important}
+}
+@media(orientation:landscape) and (max-height:520px){
+  #menu .menu-modal{display:grid !important;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr auto auto;gap:5px !important;align-content:stretch}
+  #menu .menu-hero{grid-column:1;grid-row:1 / span 2;min-height:0 !important;height:auto;max-height:none}
+  #menu .menu-heading{grid-column:2;grid-row:1}
+  #menu .map-grid{grid-column:2;grid-row:2 / span 2}
+  #menu .character-strip{grid-column:1;grid-row:3}
+  #menu .menu-start{grid-column:1 / -1;grid-row:4}
+  #menu .menu-tools{grid-column:1 / -1;grid-row:5}
+  #menu .menu-foot{display:none}
+}
+
 </style>
 </head>
 <body>
@@ -281,7 +365,7 @@ body{min-height:100dvh;}
 </div>
 <main class="app" id="app">
   <header class="topbar">
-    <div class="brand"><div class="brandmark">JD</div><div class="brandtitle">JENSEN'S DOWNFALL<small id="brandSub">TOWER DEFENSE · V3.5.11</small></div></div>
+    <div class="brand"><div class="brandmark">JD</div><div class="brandtitle">JENSEN'S DOWNFALL<small id="brandSub">TOWER DEFENSE · V3.5.12</small></div></div>
     <div class="top-actions"><button class="iconbtn settings-trigger" id="settingsBtn" title="Einstellungen / Settings" aria-label="Einstellungen">⚙</button><button class="iconbtn" id="mapChangeBtn" title="Change map">MAP ▾</button></div>
   </header>
   <section class="stats">
@@ -356,7 +440,7 @@ body{min-height:100dvh;}
 <script>
 (()=>{'use strict';
 
-const APP_VERSION='3.5.11';
+const APP_VERSION='3.5.12';
 let swRegistration=null, updateAvailableVersion=null, updateCheckBusy=false, updateApplying=false;
 function versionParts(value){
   const match=String(value||'').trim().match(/^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/);
@@ -494,14 +578,15 @@ document.addEventListener('dblclick',blockZoomGesture,{passive:false});
 function syncAppViewportHeight(){
  const vv=window.visualViewport;
  const standalone=!!(navigator.standalone===true||(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches));
- const candidates=[window.innerHeight,document.documentElement.clientHeight,vv&&vv.height]
-   .map(Number).filter(v=>Number.isFinite(v)&&v>0);
- // Installed iOS/Android PWAs should use the whole screen; safe-area insets are
- // already applied as internal padding on .app. In a normal browser, do not
- // extend behind browser chrome.
- if(standalone&&window.screen&&Number(window.screen.height)>0)candidates.push(Number(window.screen.height));
- const h=Math.round(Math.max(0,...candidates));
- if(h>0)document.documentElement.style.setProperty('--jd-app-height',h+'px');
+ const layout=Number(document.documentElement.clientHeight)||Number(window.innerHeight)||0;
+ const visual=Number(vv&&vv.height)||0;
+ const screenH=Number(window.screen&&window.screen.height)||0;
+ // A home-screen PWA can expose a shorter visualViewport during iOS status-bar
+ // transitions. The fixed app shell itself is now stretched with top:0/bottom:0;
+ // this variable is only used for diagnostics and viewport-relative UI sizing.
+ // Never force screen.height onto a normal Safari tab, where browser chrome exists.
+ let h=standalone&&screenH>0?Math.max(layout,screenH):(visual>0?visual:layout);
+ if(h>0)document.documentElement.style.setProperty('--jd-app-height',Math.round(h)+'px');
 }
 let viewportSyncRaf=0;
 function queueViewportSync(){if(viewportSyncRaf)return;viewportSyncRaf=requestAnimationFrame(()=>{viewportSyncRaf=0;syncAppViewportHeight()})}
@@ -573,7 +658,7 @@ function driftMarketTicker(){for(const d of marketData){d.value=Math.max(-5.4,Ma
 
 function applyLanguage(){
  document.documentElement.lang=lang;
- const staticMap={brandSub:'TOWER DEFENSE · V3.5.11',endEyebrow:'endReport',again:'playAgain',home:'changeMap',statCashLabel:'cash',statLivesLabel:'lives',statWaveLabel:'wave',statKillsLabel:'kills',menuMapHeading:'mapHeading',menuMapCount:'mapCount',heroStripTitle:'heroes',heroStripText:'heroText',menuIntro:'menuIntro',menuFoot:'menuFoot',settingsTitle:'settingsTitle',settingsLanguageLabel:'settingsLanguage',settingsLanguageHint:'settingsLanguageHint',settingsSoundLabel:'settingsSound',settingsSoundHint:'settingsSoundHint',settingsFaqBtn:'settingsFaq'};
+ const staticMap={brandSub:'TOWER DEFENSE · V3.5.12',endEyebrow:'endReport',again:'playAgain',home:'changeMap',statCashLabel:'cash',statLivesLabel:'lives',statWaveLabel:'wave',statKillsLabel:'kills',menuMapHeading:'mapHeading',menuMapCount:'mapCount',heroStripTitle:'heroes',heroStripText:'heroText',menuIntro:'menuIntro',menuFoot:'menuFoot',settingsTitle:'settingsTitle',settingsLanguageLabel:'settingsLanguage',settingsLanguageHint:'settingsLanguageHint',settingsSoundLabel:'settingsSound',settingsSoundHint:'settingsSoundHint',settingsFaqBtn:'settingsFaq'};
  for(const [id,key] of Object.entries(staticMap)){const e=$(id);if(!e)continue;e.textContent=id==='brandSub'?staticMap.brandSub:tr(key)}
  const st=$('start');if(st)st.textContent=tr('start');
  const r=$('resumeBtn');if(r)r.textContent=tr('resume');

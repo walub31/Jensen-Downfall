@@ -1,4 +1,4 @@
-# JENSEN'S DOWNFALL — Version 3.5.11
+# JENSEN'S DOWNFALL — Version 3.5.12
 
 Mobile-first tower-defense game for iPhone/iOS and Android (Safari, Chrome and installable PWA), with German and English language support.
 
@@ -30,45 +30,45 @@ Mobile-first tower-defense game for iPhone/iOS and Android (Safari, Chrome and i
 ## Upload to GitHub Pages
 Upload the contents of this folder to the repository root (`main`). Keep `index.html` in the root. Existing same-named files are replaced; new files are added. This package has a flat structure and no nested project folder.
 
-## Version 3.5.11
+## Version 3.5.12
 - Removed the “The Dark Market Presents” pre-title from the main menu; the game title stands on its own.
 - Replaced all visible hero full names with **Trump**, **Jensen**, and **Elon**.
 - Localized the full end-screen report, including its heading and both action buttons, in German and English.
-- Updated app, header, service-worker and version-check labels to 3.5.11.
+- Updated app, header, service-worker and version-check labels to 3.5.12.
 - Auto-Wave starts the next wave immediately; disabling Auto-Wave returns control to the manual Start Wave button.
 
 
-## PWA updates (Version 3.5.11)
+## PWA updates (Version 3.5.12)
 - Registers `sw.js` with `updateViaCache: none` and keeps the filename stable so browsers can discover changed worker code.
 - Checks `version.json` on launch, when the installed app returns to the foreground, and every 30 seconds while open.
 - Shows an in-app **Update available** notice; tapping it saves the game, activates the waiting worker, and reloads the app without manually closing/reopening the Home Screen app.
 - Uses network-first requests for the app shell and same-origin assets, with an offline fallback to previously fetched files. Version checks are never served from Cache Storage.
 - The first installation of this updater requires the new V3.5.6 page to be loaded once; after that, future updates are detected in-app.
 
-## Responsive controls (Version 3.5.11)
+## Responsive controls (Version 3.5.12)
 - Responsive viewport-height sizing using the live visual viewport for iOS Safari/PWA and Android Chrome.
 - Layout uses the available screen height and adapts across compact phones, large phones and tablets while respecting safe areas.
 - Heroes can be press-dragged directly from the selection cards onto a valid map build zone; the previous tap-to-select then tap-to-place method remains available.
 - Drag preview follows the finger and keeps the existing green/red placement validation.
 
 
-## Version 3.5.11
+## Version 3.5.12
 - Removed the small tower-count badges beneath Trump, Jensen and Elon cards; map-specific tower limits remain enforced and are still exposed through accessible labels.
 - Localized selected-tower statistics: German uses SCHADEN / ATK-TEMPO / REICHWEITE; English uses DMG / ATK SPD / RANGE. Decimal formatting follows the selected language.
-- Updated app version, service-worker cache namespace and version.json to 3.5.11. Startup now awaits service-worker registration before the initial version check, making the in-app update prompt more reliable on installed Home Screen apps.
+- Updated app version, service-worker cache namespace and version.json to 3.5.12. Startup now awaits service-worker registration before the initial version check, making the in-app update prompt more reliable on installed Home Screen apps.
 
 
-## Version 3.5.11
+## Version 3.5.12
 - Removed the decorative colored upgrade-level dots rendered directly beneath placed hero towers on the map.
 - Upgrade levels, upgrade purchases, damage, attack speed, range, and tower limits are unchanged; only the extra map decoration was removed.
 
 
-## Version 3.5.11
+## Version 3.5.12
 
 Restores per-hero placed/max tower counts on the three hero cards, shown as small animated market-candlestick capacity indicators. The actual per-map tower limits remain unchanged; decorative upgrade pips below placed towers remain removed.
 
 
-## Version 3.5.11 — Safe PWA update flow
+## Version 3.5.12 — Safe PWA update flow
 
 - Update action waits for a new waiting service worker and verifies the exact version controlling the page before reloading.
 - If GitHub Pages is still deploying or the worker cannot activate, the current game remains open; the player can retry.
@@ -77,13 +77,20 @@ Restores per-hero placed/max tower counts on the three hero cards, shown as smal
 - Save data is written before the update handshake.
 
 
-## Version 3.5.11
+## Version 3.5.12
 - Removed the decorative question-mark icon from both FAQ buttons.
 - Main-menu and Settings labels are now simply `FAQ · SPIELANLEITUNG` in German and `FAQ · HOW TO PLAY` in English.
 - FAQ button actions and FAQ content are unchanged.
 
 
-## Version 3.5.11
+## Version 3.5.12
 - Map selection cards now show only map name, difficulty and wave count; per-hero limits are intentionally omitted from the map cards.
 - The installed PWA now measures the full device screen viewport (including standalone iOS/Android display modes) and resizes on orientation and viewport changes. Safe-area insets remain respected inside the app.
 - Per-hero tower capacity limits remain enforced and visible on the in-game hero cards.
+
+
+## Version 3.5.12
+- App shell now stretches from the top to the bottom of the actual webview viewport (`position: fixed` with `top: 0` and `bottom: 0`) instead of relying on a potentially undersized height measurement.
+- Menu modal uses the safe-area-adjusted available height, compact responsive cards and controls, and an internal scroll fallback so the footer cannot be clipped.
+- Layout adapts to short phones, large phones, tablets and landscape orientation.
+- Map cards continue to show only map name, difficulty and wave count; tower capacity limits remain enforced in-game.
