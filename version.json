@@ -1,5 +1,5 @@
 {
-  "version": "3.5.22",
+  "version": "3.5.23",
   "name": "Jensen's Downfall",
-  "update": "V3.5.22 removes version and copyright from gameplay, keeps the game-speed notification, and stacks the version and copyright on separate lines in the main menu. Gameplay, maps, tower limits and existing controls remain unchanged."
+  "update": "V3.5.23 restores the game notification as an absolutely positioned overlay. Game Speed and all other toast messages no longer take part in the app flex layout, so showing or hiding a message does not resize or shift the playfield. Version and copyright remain exclusively in the main menu."
 }

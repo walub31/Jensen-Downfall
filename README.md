@@ -1,8 +1,9 @@
-# JENSEN'S DOWNFALL — Version 3.5.22
+# JENSEN'S DOWNFALL — Version 3.5.23
 
-## Version 3.5.22
-- Removed the version/copyright footer from active gameplay; the game-speed notification remains visible.
-- Kept the version and copyright exclusively in the main menu, stacked on two separate lines.
+## Version 3.5.23
+- Restored the game notification as an absolutely positioned overlay outside the flex layout; showing or hiding a toast no longer resizes or shifts the playfield.
+- The Game Speed notification and all other toast messages remain visible without reserving extra layout space.
+- Version and copyright remain exclusively in the main menu, stacked on two separate lines.
 - Existing gameplay, maps, tower limits, and controls remain unchanged.
 
 Mobile-first tower-defense game for iPhone/iOS and Android (Safari, Chrome and installable PWA), with German and English language support.
