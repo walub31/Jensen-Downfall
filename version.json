@@ -1,5 +1,5 @@
 {
-  "version": "3.5.12",
+  "version": "3.5.13",
   "name": "Jensen's Downfall",
-  "update": "V3.5.12 fixes full-height iOS/Android layout by stretching the app shell to the actual webview viewport, makes the map menu fit and scroll safely without clipping the footer, and keeps map cards focused on map, difficulty and wave count."
+  "update": "V3.5.13 removes the menu tagline, battlefield heading and map count, duplicated selected-map details, and the bottom feature footer for a cleaner main menu. Map cards, difficulty, wave counts, heroes, FAQ, and settings remain available."
 }

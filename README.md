@@ -1,4 +1,4 @@
-# JENSEN'S DOWNFALL — Version 3.5.12
+# JENSEN'S DOWNFALL — Version 3.5.13
 
 Mobile-first tower-defense game for iPhone/iOS and Android (Safari, Chrome and installable PWA), with German and English language support.
 
@@ -94,3 +94,11 @@ Restores per-hero placed/max tower counts on the three hero cards, shown as smal
 - Menu modal uses the safe-area-adjusted available height, compact responsive cards and controls, and an internal scroll fallback so the footer cannot be clipped.
 - Layout adapts to short phones, large phones, tablets and landscape orientation.
 - Map cards continue to show only map name, difficulty and wave count; tower capacity limits remain enforced in-game.
+
+
+## Version 3.5.13
+- Removed the descriptive sentence beneath the main title.
+- Removed the 'Choose your battlefield' heading and '2 maps' counter.
+- Removed the duplicate selected-map detail row and the bottom feature-summary footer.
+- Kept the two map cards with map name, difficulty, and wave count, plus the hero strip, Resume/Start buttons, FAQ and Settings.
+- Updated app version, service-worker cache namespace, and version.json to 3.5.13.
