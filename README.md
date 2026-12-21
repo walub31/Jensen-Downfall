@@ -1,4 +1,13 @@
-# JENSEN'S DOWNFALL — Version 3.5.31
+# JENSEN'S DOWNFALL — Version 3.5.32
+
+
+## Version 3.5.32
+- Added the original JD AI-Core emblem, generated specifically for Jensen’s Downfall from the approved eye/circuit visual direction.
+- Replaced the NVIDIA-styled marks in the in-game header and main-menu brand panel with the same JD AI-Core asset.
+- Added a full Jensen’s Downfall / Tower Defense lockup to the startup screen.
+- Added purpose-built square app/PWA icons for iPhone, Android and browser installation.
+- Removed the redundant bottom “GAME SPEED” toast; the in-map speed chip remains the single speed indicator.
+- Existing gameplay, balancing, maps, saves, language behavior and controls remain unchanged.
 
 ## Version 3.5.31
 - Centered the four top HUD stat cards; values use tabular numerals and shrink slightly only when a long value would overflow its card.

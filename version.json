@@ -1,5 +1,5 @@
 {
-  "version": "3.5.31",
+  "version": "3.5.32",
   "name": "Jensen's Downfall",
-  "update": "V3.5.31 centers HUD counters and automatically fits long values such as cash, wave and kill totals. Wall Street receives a modest, gradual normal-difficulty increase across its 50 waves; Silicon Valley medium balancing and all other gameplay settings remain unchanged."
+  "update": "Official JD AI-Core branding added throughout the app: custom eye emblem in the in-game header and main menu, square app/PWA icons for iOS and Android, and full Jensen’s Downfall Tower Defense lockup on the startup screen. Removed the redundant Game Speed toast; the map speed indicator remains."
 }
