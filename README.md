@@ -1,4 +1,10 @@
-# JENSEN'S DOWNFALL — Version 3.5.28
+# JENSEN'S DOWNFALL — Version 3.5.31
+
+## Version 3.5.31
+- Centered the four top HUD stat cards; values use tabular numerals and shrink slightly only when a long value would overflow its card.
+- Wall Street remains **NORMAL** and receives a modest late-wave ramp: enemy HP growth `.057` with exponent `2.9`, slightly more enemies per wave (`.90` spawn-count rate), and a gently tuned final boss curve. Early waves are almost unchanged.
+- Silicon Valley remains **MEDIUM** with its existing balance unchanged.
+- Both maps continue to start new games with **$1,000 cash** and **100 lives**; saved games are not reset.
 
 ## Version 3.5.28
 - Standardized new-game starting resources on both maps: **$1,000 cash** and **100 lives** for Wall Street and Silicon Valley.
@@ -36,8 +42,8 @@
 Mobile-first tower-defense game for iPhone/iOS and Android (Safari, Chrome and installable PWA), with German and English language support.
 
 ## Maps
-- **Wall Street — Financial District:** 50 waves, normal difficulty, up to 5 towers per hero type. Final boss: **The Market Maker**.
-- **Silicon Valley — Tech Corridor:** 100 waves, hard difficulty, up to 10 towers per hero type (30 total). Final boss: **The Singularity**.
+- **Wall Street — Financial District:** 50 waves, normal difficulty, a gently increasing late-wave challenge, up to 5 towers per hero type. Final boss: **The Market Maker**.
+- **Silicon Valley — Tech Corridor:** 100 waves, medium difficulty, up to 10 towers per hero type (30 total). Final boss: **The Singularity**.
 - Enemy movement follows the road centerline; placement is restricted to buildable areas beside the road.
 - The final boss must be defeated to win. If it reaches the exit, the mission is lost.
 

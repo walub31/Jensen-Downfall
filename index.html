@@ -714,6 +714,14 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
 }
 @media(prefers-reduced-motion:reduce){#bootScreen{transition:none!important}}
 
+
+/* V3.5.31: keep HUD values centered and readable when counters grow into thousands. */
+.stats .stat{justify-content:center;gap:clamp(2px,.85vw,6px)}
+.stats .stat .ico{flex:0 0 auto}
+.stats .stat>div{flex:0 1 auto;min-width:0;max-width:calc(100% - 24px);text-align:center}
+.stats .stat b{display:block;width:100%;max-width:100%;overflow:hidden;text-overflow:clip;white-space:nowrap;text-align:center;font-variant-numeric:tabular-nums;letter-spacing:-.25px}
+.stats .stat small{display:block;width:100%;text-align:center;white-space:nowrap}
+
 </style>
 </head>
 <body>
@@ -831,7 +839,7 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
 <script>
 (()=>{'use strict';
 
-const APP_VERSION='3.5.30';
+const APP_VERSION='3.5.31';
 let swRegistration=null, updateAvailableVersion=null, updateCheckBusy=false, updateApplying=false;
 function versionParts(value){
   const match=String(value||'').trim().match(/^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/);
@@ -993,7 +1001,7 @@ if(window.screen&&window.screen.orientation&&window.screen.orientation.addEventL
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 // V3.5.17: Wall Street allows 5 towers per hero; Silicon Valley allows 10.
 const maps=[
- {key:'wall',name:'WALL STREET',short:'WALL STREET',nameDe:'WALL STREET · FINANZDISTRIKT',nameEn:'WALL STREET · FINANCIAL DISTRICT',descDe:'Finanzviertel · freie Bauflächen',descEn:'Financial district · open build zones',detailDe:'FINANZDISTRIKT · NORMAL',detailEn:'FINANCIAL DISTRICT · NORMAL',waves:50,difficultyDe:'NORMAL',difficultyEn:'NORMAL',multiplier:1.00,startCash:1000,startLives:100,maxPerType:5,image:'map_wall_street.jpg',path:[[0,.411],[.082,.411],[.184,.413],[.265,.357],[.360,.330],[.464,.327],[.564,.344],[.579,.442],[.540,.521],[.437,.528],[.359,.579],[.359,.682],[.450,.719],[.554,.718],[.658,.717],[.715,.636],[.801,.594],[.904,.589],[1,.561]]},
+ {key:'wall',name:'WALL STREET',short:'WALL STREET',nameDe:'WALL STREET · FINANZDISTRIKT',nameEn:'WALL STREET · FINANCIAL DISTRICT',descDe:'Finanzviertel · freie Bauflächen',descEn:'Financial district · open build zones',detailDe:'FINANZDISTRIKT · NORMAL',detailEn:'FINANCIAL DISTRICT · NORMAL',waves:50,difficultyDe:'NORMAL',difficultyEn:'NORMAL',multiplier:1.00,enemyGrowth:.057,enemyExponent:2.9,spawnCountRate:.90,bossHpBase:18,bossHpWave:.22,finalBossHpBase:54,finalBossHpWave:.20,startCash:1000,startLives:100,maxPerType:5,image:'map_wall_street.jpg',path:[[0,.411],[.082,.411],[.184,.413],[.265,.357],[.360,.330],[.464,.327],[.564,.344],[.579,.442],[.540,.521],[.437,.528],[.359,.579],[.359,.682],[.450,.719],[.554,.718],[.658,.717],[.715,.636],[.801,.594],[.904,.589],[1,.561]]},
  {key:'silicon',name:'SILICON VALLEY',short:'SILICON VALLEY',nameDe:'SILICON VALLEY · TECH CORRIDOR',nameEn:'SILICON VALLEY · TECH CORRIDOR',descDe:'Tech-Campus · klare Zickzack-Route',descEn:'Tech campus · clean zigzag route',detailDe:'TECH CORRIDOR · MITTEL',detailEn:'TECH CORRIDOR · MEDIUM',waves:100,difficultyDe:'MITTEL',difficultyEn:'MEDIUM',multiplier:1.12,enemyGrowth:.043,enemyExponent:2.45,spawnCountRate:.70,spawnIntervalBase:.92,spawnIntervalSlope:.0042,spawnIntervalMin:.32,bossHpBase:14,bossHpWave:.14,finalBossHpBase:22,finalBossHpWave:.16,startCash:1000,startLives:100,maxPerType:10,image:'map_silicon_valley.jpg',path:[[0,.283],[.119,.286],[.228,.271],[.315,.239],[.429,.239],[.544,.241],[.604,.307],[.566,.393],[.486,.438],[.372,.442],[.319,.522],[.356,.614],[.471,.615],[.550,.652],[.663,.653],[.743,.723],[.842,.755],[.938,.764],[1,.781]]}
 ];
 const heroes={
@@ -1210,7 +1218,21 @@ function drawPlacementPreview(){if(mode!=='game'||!selectedType||!hoverPoint)ret
 function drawEffects(){for(const r of effectRings){ctx.save();ctx.globalAlpha=Math.max(0,r.life/r.max);ctx.strokeStyle=r.color;ctx.shadowColor=r.color;ctx.shadowBlur=14;ctx.lineWidth=4*(r.life/r.max)+1;ctx.beginPath();ctx.arc(r.x,r.y,r.r*(1-r.life/r.max)+8,0,Math.PI*2);ctx.stroke();ctx.restore()}}
 function draw(){if(!ctx)return;ctx.clearRect(0,0,W,H);drawBackground();drawRouteAccent();for(let t of towers)drawTower(t);for(let e of enemies)drawEnemy(e);for(let s of shots){if(!enemies.includes(s.target))continue;ctx.save();ctx.shadowColor=s.color;ctx.shadowBlur=11;ctx.fillStyle=s.color;if(s.kind==='rocket'||s.kind==='missile'){ctx.translate(s.x,s.y);ctx.rotate(s.angle||0);const length=s.kind==='missile'?18:13;roundRect(-length/2,-3.3,length,6.6,3,s.kind==='missile'?'#dce8f4':'#f3d9aa',s.color);ctx.fillStyle=s.kind==='missile'?'#ff554c':'#ff8b45';ctx.beginPath();ctx.moveTo(-length/2,-2.5);ctx.lineTo(-length/2-8,0);ctx.lineTo(-length/2,2.5);ctx.fill();if(s.kind==='missile'){ctx.strokeStyle='#ffd38a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(2,-3);ctx.lineTo(7,-7);ctx.moveTo(2,3);ctx.lineTo(7,7);ctx.stroke()}}else if(s.kind==='bot'){ctx.translate(s.x,s.y);ctx.rotate(s.angle||0);ctx.shadowColor='#69eaff';ctx.shadowBlur=14;ctx.strokeStyle='#b8f6ff';ctx.lineWidth=1.8;for(let k=0;k<4;k++){const a=elapsed*12+k*Math.PI/2;const ax=Math.cos(a)*10,ay=Math.sin(a)*10;ctx.beginPath();ctx.moveTo(Math.cos(k*Math.PI/2)*4,Math.sin(k*Math.PI/2)*4);ctx.lineTo(ax,ay);ctx.stroke();ctx.fillStyle='#102d46';ctx.beginPath();ctx.ellipse(ax,ay,5,3, a,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#70e8ff';ctx.beginPath();ctx.arc(ax,ay,4+Math.sin(elapsed*18+k)*.7,0,Math.PI*2);ctx.stroke()}ctx.fillStyle='#153e59';ctx.strokeStyle='#e2fbff';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(-7,-6,14,12,4);ctx.fill();ctx.stroke();ctx.fillStyle='#7ef3ff';ctx.beginPath();ctx.arc(0,0,3.2,0,Math.PI*2);ctx.fill();ctx.fillStyle='#ff6c7d';ctx.fillRect(-2,-8,4,2)}else{ctx.beginPath();ctx.arc(s.x,s.y,s.kind==='shock'?5:3.5,0,Math.PI*2);ctx.fill()}ctx.restore()}for(let b of beams){ctx.save();ctx.globalAlpha=Math.max(0,b.life/.14);ctx.strokeStyle=b.color;ctx.shadowColor=b.color;ctx.shadowBlur=15;ctx.lineWidth=b.width;ctx.beginPath();ctx.moveTo(b.x1,b.y1);ctx.lineTo(b.x2,b.y2);ctx.stroke();ctx.restore()}for(let p of particles){ctx.save();ctx.globalAlpha=Math.max(0,p.life/p.max);ctx.fillStyle=p.color;ctx.shadowColor=p.color;ctx.shadowBlur=6;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill();ctx.restore()}drawEffects();drawAbilityFx();drawPlacementPreview();if(paused&&mode==='game'){ctx.fillStyle='#0813219c';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='1000 30px system-ui';ctx.fillText('PAUSE',W/2,H/2)} }
 function getTowerStats(t){const h=heroes[t.type];return{damage:h.damage*Math.pow(1.29,t.power),rate:h.rate*Math.pow(.88,t.speed),range:h.range*(1+.11*t.range),splash:(t.type==='elon'?58:t.type==='trump'?44:0)+t.power*5}}
-function updateHud(){const map=maps[mapIndex],total=map.waves;$('cash').textContent='$'+Math.floor(cash).toLocaleString(lang==='de'?'de-DE':'en-US');$('lives').textContent=Math.max(0,Math.floor(lives));$('wave').textContent=wave+'/'+total;$('kills').textContent=kills.toLocaleString(lang==='de'?'de-DE':'en-US');$('mapName').textContent=lang==='de'?map.nameDe:map.nameEn;$('roundStatus').textContent=spawning?(lang==='de'?'WELLE ':'WAVE ')+wave+(lang==='de'?' LÄUFT':' RUNNING'):autoCountdown>0?tr('countdown')+' '+Math.ceil(autoCountdown)+'s':waveCleared?tr('waveClear')+' '+wave:mapIndex===0?tr('normal')+' · '+total+' '+tr('waves'):tr('medium')+' · '+total+' '+tr('waves');$('enemyStatus').textContent=enemies.length?enemies.length+' '+tr('enemyRoute'):tr(waveCleared?'routeSafe':'routeReady');$('speedLabel').textContent=gameSpeed+'× '+tr('speedLabel');$('bossbar').style.display=enemies.some(e=>e.kind==='boss')?'flex':'none';let boss=enemies.find(e=>e.kind==='boss');if(boss){$('bossName').textContent=bossDisplayName(boss)+(boss.finalBoss?' · '+Math.ceil(boss.hp/boss.max*100)+'%':'');$('bossFill').style.width=Math.max(0,boss.hp/boss.max*100)+'%';}
+function fitStatValue(el){
+ if(!el)return;
+ const width=el.clientWidth,text=el.textContent||'';
+ const cacheKey=text+'|'+width+'|'+(el.parentElement?.clientWidth||0);
+ if(el.dataset.fitStatKey===cacheKey)return;
+ el.style.removeProperty('font-size');
+ const available=el.clientWidth,content=el.scrollWidth;
+ if(available>0&&content>available){
+  const base=parseFloat(getComputedStyle(el).fontSize)||16;
+  const fitted=Math.max(8.5,base*(available/content));
+  el.style.setProperty('font-size',fitted.toFixed(2)+'px','important');
+ }
+ el.dataset.fitStatKey=cacheKey;
+}
+function updateHud(){const map=maps[mapIndex],total=map.waves;$('cash').textContent='$'+Math.floor(cash).toLocaleString(lang==='de'?'de-DE':'en-US');$('lives').textContent=Math.max(0,Math.floor(lives));$('wave').textContent=wave+'/'+total;$('kills').textContent=kills.toLocaleString(lang==='de'?'de-DE':'en-US');for(const id of ['cash','lives','wave','kills'])fitStatValue($(id));$('mapName').textContent=lang==='de'?map.nameDe:map.nameEn;$('roundStatus').textContent=spawning?(lang==='de'?'WELLE ':'WAVE ')+wave+(lang==='de'?' LÄUFT':' RUNNING'):autoCountdown>0?tr('countdown')+' '+Math.ceil(autoCountdown)+'s':waveCleared?tr('waveClear')+' '+wave:mapIndex===0?tr('normal')+' · '+total+' '+tr('waves'):tr('medium')+' · '+total+' '+tr('waves');$('enemyStatus').textContent=enemies.length?enemies.length+' '+tr('enemyRoute'):tr(waveCleared?'routeSafe':'routeReady');$('speedLabel').textContent=gameSpeed+'× '+tr('speedLabel');$('bossbar').style.display=enemies.some(e=>e.kind==='boss')?'flex':'none';let boss=enemies.find(e=>e.kind==='boss');if(boss){$('bossName').textContent=bossDisplayName(boss)+(boss.finalBoss?' · '+Math.ceil(boss.hp/boss.max*100)+'%':'');$('bossFill').style.width=Math.max(0,boss.hp/boss.max*100)+'%';}
  $('waveBtn').disabled=mode!=='game'||spawning||enemies.length>0||paused||wave>=total;$('waveBtn').textContent=wave>=total?tr('allWaves'):spawning?tr('waveRun'):tr('waveStart');$('autoBtn').disabled=mode!=='game'||wave>=total;$('autoBtn').classList.toggle('on',autoEnabled);$('autoBtn').textContent=autoEnabled?(autoCountdown>0?'AUTO '+Math.ceil(autoCountdown)+'s':tr('autoOn')):tr('autoOff');$('speedBtn').disabled=mode!=='game';$('speedBtn').textContent=gameSpeed+'×';$('pauseBtn').disabled=mode!=='game';$('pauseBtn').textContent=paused?tr('continue'):tr('pause');
  const t=selectedTower;const activeTower=!!t&&towers.includes(t);$('selectedTitle').textContent=activeTower?heroes[t.type].name.toUpperCase()+' · '+(t.power+t.speed+t.range)+'/18 '+(lang==='de'?'UPGRADES':'UPGRADES'):tr('selectDefense');if(activeTower){const s=getTowerStats(t),rateText=s.rate.toLocaleString(lang==='de'?'de-DE':'en-US',{minimumFractionDigits:2,maximumFractionDigits:2});$('selectedStats').textContent=tr('statDamage')+' '+s.damage.toFixed(0)+' · '+tr('statRate')+' '+rateText+'s · '+tr('statRange')+' '+s.range.toFixed(0)}else{$('selectedStats').textContent=selectedType?tr('heroSelected',{name:heroes[selectedType].name}):tr('tapHero')}
  for(const [id,path,label,detail] of [['upPower','power',tr('power'),tr('damage')],['upSpeed','speed',tr('speed'),tr('attackSpeed')],['upRange','range',tr('range'),tr('radius')]]){const btn=$(id),lv=activeTower?t[path]:0,cost=upgradeCosts[path][lv],afford=cash>=cost;btn.disabled=!activeTower||paused||lv>=6||!afford;const track='<span class="level-track">'+Array.from({length:6},(_,i)=>'<i class="'+(i<lv?'on':'')+'"></i>').join('')+'</span>';const upgradeMarkup='<b>'+label+' · '+lv+'/6</b><em>'+(lv>=6?tr('max'):detail+' · $'+cost)+'</em>'+track;if(btn.dataset.hudMarkup!==upgradeMarkup){btn.innerHTML=upgradeMarkup;btn.dataset.hudMarkup=upgradeMarkup}}
@@ -1238,7 +1260,7 @@ function spawnEnemy(){
  }else{
   const finalBoss=wave===map.waves;
   kind='boss';bossClass=finalBoss?(mapIndex===0?'MARKET_MAKER':'SINGULARITY'):wave%40===0?'IRON WARLORD':wave%30===0?'SKY COMMANDER':wave%20===0?'SHADOW DIRECTOR':'JUGGERNAUT';
-  hp*=finalBoss?(mapIndex===0?52+wave*.20:(map.finalBossHpBase+wave*map.finalBossHpWave)):(mapIndex===0?18+wave*.22:(map.bossHpBase+wave*map.bossHpWave));
+  hp*=finalBoss?(map.finalBossHpBase!==undefined?map.finalBossHpBase+wave*map.finalBossHpWave:(mapIndex===0?52+wave*.20:22+wave*.16)):(map.bossHpBase!==undefined?map.bossHpBase+wave*map.bossHpWave:(mapIndex===0?18+wave*.22:14+wave*.14));
   speed*=finalBoss?(mapIndex===0?.12:.075):bossClass==='SKY COMMANDER'?(mapIndex===1?.96:1.05):.60;
   reward+=finalBoss?1200+wave*22:Math.round((240+wave*9)*(mapIndex===1?1.12:1));leak=finalBoss?999:Math.min(28,12+Math.floor(wave/20)*3);armor=finalBoss?(mapIndex===0?.28:.28):bossClass==='IRON WARLORD'?(mapIndex===1?.35:.42):(mapIndex===1?.27:.32);
   if(finalBoss){finalBossSpawned=true;finalBossDefeated=false;finalBossEscaped=false;}
