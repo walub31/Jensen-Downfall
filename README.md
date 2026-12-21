@@ -221,3 +221,11 @@ Restores per-hero placed/max tower counts on the three hero cards, shown as smal
 - Portrait-only layout with a localized rotate-device screen in landscape; Android orientation lock is attempted where supported, with CSS fallback for iOS.
 - Startup cover hides the first layout/language paint to reduce menu flashing; small-phone responsive spacing tightened.
 - Wall Street balance and saved-game schema remain unchanged.
+
+
+## Version 3.5.33
+- Centered the same square JD AI-Core app-icon artwork inside the in-game header emblem and main-menu emblem.
+- Replaced the road photograph in the main-menu hero panel with a restrained, dark technology backdrop featuring the three game characters in the background.
+- Removed the decorative scan-line overlay from the menu hero so the character artwork remains subtle and uncluttered.
+- Kept the official full Jensen’s Downfall Tower Defense lockup for the boot screen and preserved the existing PWA app icons.
+- Updated app metadata and service-worker cache namespace to 3.5.33.

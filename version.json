@@ -1,5 +1,5 @@
 {
-  "version": "3.5.32",
+  "version": "3.5.33",
   "name": "Jensen's Downfall",
-  "update": "Official JD AI-Core branding added throughout the app: custom eye emblem in the in-game header and main menu, square app/PWA icons for iOS and Android, and full Jensen’s Downfall Tower Defense lockup on the startup screen. Removed the redundant Game Speed toast; the map speed indicator remains."
+  "update": "Official JD AI-Core icon is now centered using the square app-icon artwork in both the in-game header and main menu. Replaced the main-menu road photograph with a restrained dark tech/agent backdrop featuring the three game characters. The existing full logo, app icons, maps, and game systems are preserved."
 }

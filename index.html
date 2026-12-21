@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#101c2c">
-<meta name="app-version" content="3.5.32">
+<meta name="app-version" content="3.5.33">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,7 +12,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="192x192" href="jd-app-icon-192.png">
 <link rel="icon" type="image/png" sizes="192x192" href="jd-app-icon-192.png">
-<title>JENSEN'S DOWNFALL — Version 3.5.32</title>
+<title>JENSEN'S DOWNFALL — Version 3.5.33</title>
 <style>
 :root{color-scheme:dark;--navy:#111c2c;--navy2:#192a40;--panel:#1b2d42;--panel2:#243b54;--line:#3a5772;--ink:#f7fbff;--muted:#a9bfd3;--gold:#ffca66;--green:#73e6a8;--cyan:#62dff0;--red:#ff7583;--violet:#b8a2ff;--shadow:0 6px 20px #0007}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1522;color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}body{touch-action:manipulation}.app{position:relative;height:100dvh;height:100svh;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:6px;padding:calc(env(safe-area-inset-top) + 5px) 9px calc(env(safe-area-inset-bottom) + 7px);background:radial-gradient(ellipse at 50% -18%,#284b65 0,#14253a 43%,#0b1522 100%);overflow:hidden}
@@ -743,6 +743,71 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
 @media(orientation:landscape) and (max-height:520px){#menu .menu-hero-emblem{width:47px;height:47px;border-radius:11px}}
 .boot-logo{display:block;width:min(72vw,300px);max-height:48svh;object-fit:contain;border-radius:12px;box-shadow:0 14px 42px #0008}
 
+
+
+/* V3.5.33 — center the original JD AI-Core emblem and add a subtle agent-themed menu backdrop. */
+.brand{
+  align-items:center!important;
+}
+.brandmark{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  padding:2px!important;
+  overflow:hidden!important;
+}
+.brandmark img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  margin:auto!important;
+  padding:1px!important;
+  object-fit:contain!important;
+  object-position:50% 50%!important;
+  border-radius:inherit!important;
+}
+#menu .menu-hero{
+  background:
+    linear-gradient(90deg,rgba(7,18,31,.32) 0%,rgba(7,18,31,.28) 48%,rgba(7,18,31,.22) 100%),
+    url('jd-menu-background.jpg') center 43% / cover no-repeat!important;
+  background-color:#0b1b2b!important;
+}
+#menu .menu-hero:after{
+  display:none!important;
+  content:none!important;
+}
+#menu .menu-hero-brand{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  min-width:0!important;
+  margin:0 auto!important;
+  transform:none!important;
+}
+#menu .menu-hero-emblem{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  padding:2px!important;
+  box-sizing:border-box!important;
+}
+#menu .menu-hero-emblem img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  margin:auto!important;
+  padding:1px!important;
+  object-fit:contain!important;
+  object-position:50% 50%!important;
+  border-radius:inherit!important;
+}
+
 </style>
 </head>
 <body>
@@ -756,7 +821,7 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
   <header class="topbar">
     <div class="brand">
       <div class="brandmark" role="img" aria-label="Jensen’s Downfall AI-Core">
-        <img src="jd-ai-core.png" alt="" decoding="async">
+        <img src="jd-app-icon-512.png" alt="" decoding="async">
       </div>
       <span class="brand-divider" aria-hidden="true"></span>
       <div class="brandtitle">JENSEN'S DOWNFALL<small id="brandSub">TOWER DEFENSE</small></div>
@@ -808,7 +873,7 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
       <div class="menu-hero">
         <div class="menu-hero-brand">
           <div class="menu-hero-emblem" role="img" aria-label="Jensen’s Downfall AI-Core">
-            <img src="jd-ai-core.png" alt="" decoding="async">
+            <img src="jd-app-icon-512.png" alt="" decoding="async">
           </div>
           <span class="menu-hero-divider" aria-hidden="true"></span>
           <div class="menu-hero-copy">
@@ -848,7 +913,7 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
 <script>
 (()=>{'use strict';
 
-const APP_VERSION='3.5.32';
+const APP_VERSION='3.5.33';
 let swRegistration=null, updateAvailableVersion=null, updateCheckBusy=false, updateApplying=false;
 function versionParts(value){
   const match=String(value||'').trim().match(/^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/);
