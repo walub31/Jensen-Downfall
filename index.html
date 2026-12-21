@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#101c2c">
-<meta name="app-version" content="3.5.35">
+<meta name="app-version" content="3.5.36">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Jensen's Downfall">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="jd-app-icon-180.png">
+<link rel="preload" as="image" href="jd-menu-banner.webp">
 <link rel="icon" type="image/png" sizes="192x192" href="jd-app-icon-192.png">
-<title>JENSEN'S DOWNFALL — Version 3.5.35</title>
+<title>JENSEN'S DOWNFALL — Version 3.5.36</title>
 <style>
 :root{color-scheme:dark;--navy:#111c2c;--navy2:#192a40;--panel:#1b2d42;--panel2:#243b54;--line:#3a5772;--ink:#f7fbff;--muted:#a9bfd3;--gold:#ffca66;--green:#73e6a8;--cyan:#62dff0;--red:#ff7583;--violet:#b8a2ff;--shadow:0 6px 20px #0007}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1522;color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}body{touch-action:manipulation}.app{position:relative;height:100dvh;height:100svh;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:6px;padding:calc(env(safe-area-inset-top) + 5px) 9px calc(env(safe-area-inset-bottom) + 7px);background:radial-gradient(ellipse at 50% -18%,#284b65 0,#14253a 43%,#0b1522 100%);overflow:hidden}
@@ -837,10 +838,46 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
   background-repeat:no-repeat !important;
 }
 
+
+/* V3.5.36 — Official JD Defense emblem and selected dark data-center market banner. */
+.brandmark{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  overflow:hidden!important;
+  border-radius:12px!important;
+}
+.brandmark img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;margin:0!important;padding:0!important;
+  object-fit:contain!important;object-position:50% 50%!important;border-radius:inherit!important;
+}
+#menu .menu-hero{
+  display:block!important;position:relative!important;flex:0 0 auto!important;
+  width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+  margin:0 0 8px!important;padding:0!important;overflow:hidden!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;background:none!important;
+  grid-column:1 / -1!important;grid-row:auto!important;
+}
+#menu .menu-hero:after{display:none!important;content:none!important}
+#menu .menu-brand-banner{
+  display:block!important;width:100%!important;height:auto!important;
+  max-width:100%!important;max-height:clamp(96px,22svh,190px)!important;
+  aspect-ratio:1536 / 554!important;object-fit:contain!important;object-position:center!important;
+  margin:0 auto!important;border:0!important;border-radius:0!important;
+}
+#menu .menu-hero-brand,#menu .menu-hero p#menuIntro{display:none!important}
+.boot-logo{width:min(48vw,220px)!important;max-height:38svh!important;object-fit:contain!important;border-radius:14px!important;box-shadow:0 14px 42px #0008!important}
+@media(max-width:380px){
+  #menu .menu-hero{margin-bottom:5px!important}
+  #menu .menu-brand-banner{max-height:20svh!important}
+}
+
 </style>
 </head>
 <body>
-<div id="bootScreen" aria-hidden="true"><img class="boot-logo" src="jd-logo-lockup.png" alt="JENSEN’s Downfall Tower Defense" decoding="async"></div>
+<div id="bootScreen" aria-hidden="true"><img class="boot-logo" src="jd-app-icon-512.png" alt="Jensen’s Downfall JD Defense emblem" decoding="async"></div>
 <div id="rotateNotice" role="status" aria-live="polite"><div class="rotate-card"><span class="rotate-icon">↻</span><b id="rotateTitle">Bitte drehe dein Gerät ins Hochformat.</b><small id="rotateHint">JENSEN’S DOWNFALL ist nur im Hochformat spielbar.</small></div></div>
 <div class="update-banner hidden" id="updateBanner" role="status" aria-live="polite">
   <div class="update-copy"><b id="updateBannerTitle">UPDATE AVAILABLE</b><span id="updateBannerText">A new game version is ready.</span></div>
@@ -849,7 +886,7 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
 <main class="app" id="app">
   <header class="topbar">
     <div class="brand">
-      <div class="brandmark" role="img" aria-label="Jensen’s Downfall AI-Core">
+      <div class="brandmark" role="img" aria-label="Jensen’s Downfall JD Defense emblem">
         <img src="jd-app-icon-512.png" alt="" decoding="async">
       </div>
       <span class="brand-divider" aria-hidden="true"></span>
@@ -900,17 +937,7 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
   <div class="overlay" id="menu">
     <div class="modal menu-modal">
       <div class="menu-hero">
-        <div class="menu-hero-brand">
-          <div class="menu-hero-emblem" role="img" aria-label="Jensen’s Downfall AI-Core">
-            <img src="jd-app-icon-512.png" alt="" decoding="async">
-          </div>
-          <span class="menu-hero-divider" aria-hidden="true"></span>
-          <div class="menu-hero-copy">
-            <h1>JENSEN'S<br><span>DOWNFALL</span></h1>
-            <div class="menu-hero-sub"><i></i><b>TOWER DEFENSE</b><i></i></div>
-          </div>
-        </div>
-        <p id="menuIntro">Build your defense, upgrade your heroes and stop the agents.</p>
+        <img class="menu-brand-banner" src="jd-menu-banner.webp" alt="Jensen’s Downfall – Tower Defense" decoding="async" fetchpriority="high">
       </div>
       <div class="menu-heading"><b id="menuMapHeading">CHOOSE YOUR BATTLEFIELD</b><span id="menuMapCount">2 MAPS</span></div>
       <div class="map-grid" id="maps"></div>
@@ -918,7 +945,7 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
       <div class="character-strip"><img src="trump_crop.png" alt=""><img src="jensen_crop.png" alt=""><img src="elon_crop.png" alt=""><span><b id="heroStripTitle">YOUR HEROES</b>Trump · Jensen · Elon<br><span id="heroStripText">Three heroes · individual weapons · unique abilities.</span></span></div>
       <div class="menu-start"><button type="button" id="resumeBtn" class="resume-button hidden" onclick="window.JD_MENU_ACTION && window.JD_MENU_ACTION('resume')">SPIEL FORTSETZEN ↗</button><button type="button" id="start" data-menu-action="new-game" onclick="window.JD_MENU_ACTION && window.JD_MENU_ACTION('new-game')">START NEW GAME ▶</button></div>
       <div class="menu-tools menu-tools-main"><button id="faqBtn">FAQ · HOW TO PLAY</button><button id="menuSettingsBtn">⚙ EINSTELLUNGEN</button></div>
-      <div class="menu-version-watermark" aria-label="Game version and copyright"><span class="version-line">JENSEN’S DOWNFALL · V3.5.34</span><span class="copyright-line">© 2026 JENSEN’S DOWNFALL</span></div>
+      <div class="menu-version-watermark" aria-label="Game version and copyright"><span class="version-line">JENSEN’S DOWNFALL · V3.5.36</span><span class="copyright-line">© 2026 JENSEN’S DOWNFALL</span></div>
       <div class="menu-foot" id="menuFoot">Original tower-defense world · 6 upgrade levels · boss agents · auto-save · sound · 1× to 5× speed</div>
     </div>
   </div>
@@ -942,7 +969,7 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
 <script>
 (()=>{'use strict';
 
-const APP_VERSION='3.5.35';
+const APP_VERSION='3.5.36';
 let swRegistration=null, updateAvailableVersion=null, updateCheckBusy=false, updateApplying=false;
 function versionParts(value){
   const match=String(value||'').trim().match(/^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/);

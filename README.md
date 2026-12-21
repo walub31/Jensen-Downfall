@@ -1,4 +1,10 @@
-# JENSEN'S DOWNFALL — Version 3.5.35
+# JENSEN'S DOWNFALL — Version 3.5.36
+
+## Version 3.5.36
+- Integrated the approved combined **JD Defense** emblem (silver JD monogram with the minimal green defense/target element) as the shared app and in-game icon.
+- Replaced the main-menu hero with the exact user-selected dark data-center banner: server racks, green lighting and rising/falling stock candlesticks.
+- Kept the banner artwork separate from the app icon; the square JD Defense master icon is used for the in-game header, startup screen, iOS touch icon, Android/PWA icons and browser icons.
+- Kept the menu banner responsive and proportional on mobile screens. Gameplay, map balance, saves, settings, language behavior and controls are unchanged.
 
 
 ## Version 3.5.35

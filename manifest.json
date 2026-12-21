@@ -1,7 +1,7 @@
 {
   "name": "Jensen's Downfall",
   "short_name": "JD Downfall",
-  "description": "Mobile tower defense game for iOS and Android.",
+  "description": "Jensen’s Downfall – Tower Defense.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
