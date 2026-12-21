@@ -190,11 +190,19 @@ Restores per-hero placed/max tower counts on the three hero cards, shown as smal
 - Updated app metadata and service-worker cache namespace to 3.5.20.
 
 
-## Version 3.5.29
+## Version 3.5.30
 - Redesigned tower capacity indicators as up to ten readable segments with an exact numeric count; the segments span the full width under each hero card.
 - Capacity indicator DOM is rebuilt only when a tower count or map limit changes, preventing repeated animation restarts and unnecessary repaints.
 - Upgrade button markup is cached and replaced only when its visible state changes.
 - Removed transform scaling from active/dragged hero cards to avoid iOS Safari/WebKit compositor glitches during touch interaction.
 - 5× mode now advances simulation in small fixed-size substeps and refreshes the HUD once per rendered frame, reducing large simulation jumps and UI churn.
 - Preserved both maps, their existing per-hero tower limits (Wall Street 5, Silicon Valley 10), starting resources, game content, and saved-game format.
-- Updated app metadata, service-worker cache namespace, and version.json to 3.5.29.
+- Updated app metadata, service-worker cache namespace, and version.json to 3.5.30.
+
+
+## Version 3.5.30
+- Silicon Valley balance pass for the 100-wave campaign: softer HP curve, lighter boss armor/shield pressure, slightly fewer enemies per wave and more spacing between spawns. The 100-wave challenge remains a long campaign, now tuned toward medium difficulty.
+- German HUD wording: CASH → GELD, KILLS → ABSCHÜSSE. English labels remain CASH / KILLS.
+- Portrait-only layout with a localized rotate-device screen in landscape; Android orientation lock is attempted where supported, with CSS fallback for iOS.
+- Startup cover hides the first layout/language paint to reduce menu flashing; small-phone responsive spacing tightened.
+- Wall Street balance and saved-game schema remain unchanged.

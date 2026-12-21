@@ -1,5 +1,5 @@
 {
-  "version": "3.5.29",
+  "version": "3.5.30",
   "name": "Jensen's Downfall",
-  "update": "V3.5.29 improves tower capacity visibility, prevents repeated HUD DOM rebuilds, stabilizes hero cards on iOS touch interaction, and advances 5\u00d7 gameplay in smaller simulation steps to reduce visual stutter. Existing saved sessions are preserved."
+  "update": "V3.5.30 balances the 100-wave Silicon Valley campaign with a softer enemy-health curve, gentler boss pressure, slightly slower spawn cadence and clearer medium difficulty. German HUD labels now use GELD and ABSCHÜSSE. Adds portrait-only play with a rotation guard, a stable first-paint splash to prevent menu flicker, and compact responsive sizing for small phones. Wall Street and existing saved games remain unchanged."
 }
