@@ -1,5 +1,5 @@
 {
-  "version": "3.5.25",
+  "version": "3.5.26",
   "name": "Jensen's Downfall",
-  "update": "V3.5.25 adds the NVIDIA-inspired badge to the game header, separates it with a slim divider, keeps TOWER DEFENSE as the subtitle, and removes the version string from the header. The version and copyright remain in the main-menu footer. Gameplay, maps, controls, and the market ticker are unchanged."
+  "update": "V3.5.26 brings the NVIDIA identity into the main-menu hero with the same green badge, divider, title, and TOWER DEFENSE subtitle as the in-game header. Maps, character strip, start/resume controls, settings, and game logic are unchanged."
 }
