@@ -1,5 +1,5 @@
 {
-  "version": "3.5.34",
+  "version": "3.5.35",
   "name": "Jensen's Downfall",
-  "update": "Optically re-centered the JD AI-Core artwork in the square app icon used by the main menu and in-game header; centered TOWER DEFENSE directly under JENSEN’S DOWNFALL in the in-game header; replaced the hero-based menu backdrop with a dark green-lit data-center, semiconductor-chip and rising-market-chart scene. Gameplay and balancing unchanged."
+  "update": "Replaced the asymmetrically fragmented eye graphic with a clean, symmetrical JD AI-Core emblem. The eye is centered within the square icon; the same master artwork is used by the in-game header, main menu, boot lockup, iOS touch icon, Android/PWA icons and browser favicon. Added a safe-area Android maskable icon. Gameplay and balancing unchanged."
 }

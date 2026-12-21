@@ -1,7 +1,7 @@
-# JENSEN'S DOWNFALL — Version 3.5.34
+# JENSEN'S DOWNFALL — Version 3.5.35
 
 
-## Version 3.5.34
+## Version 3.5.35
 - Optically re-centered the JD AI-Core emblem inside its square app-icon artwork; the same centered icon is used in the main menu and in-game header.
 - Centered the in-game “TOWER DEFENSE” subtitle directly beneath the JENSEN’S DOWNFALL title.
 - Replaced the character/road menu backdrop with a restrained green-lit data-center, semiconductor-chip and rising stock-chart background.
@@ -235,3 +235,11 @@ Restores per-hero placed/max tower counts on the three hero cards, shown as smal
 - Removed the decorative scan-line overlay from the menu hero so the character artwork remains subtle and uncluttered.
 - Kept the official full Jensen’s Downfall Tower Defense lockup for the boot screen and preserved the existing PWA app icons.
 - Updated app metadata and service-worker cache namespace to 3.5.33.
+
+
+## Version 3.5.35
+- Replaced the diagonal pixel-fragmented eye with a clean, symmetrical JD AI-Core emblem.
+- The eye is optically centered within its square.
+- One master artwork now feeds the main menu, in-game brandmark, boot logo, iOS touch icon and Android/PWA icon variants.
+- Added a safe-area Android maskable icon.
+- Gameplay and balancing unchanged.
