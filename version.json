@@ -1,5 +1,5 @@
 {
-  "version": "3.5.28",
+  "version": "3.5.29",
   "name": "Jensen's Downfall",
-  "update": "V3.5.28 sets both Wall Street and Silicon Valley to the same new-game starting resources: $1,000 cash and 100 lives. Existing saved games remain unchanged; all other gameplay settings and systems are retained."
+  "update": "V3.5.29 improves tower capacity visibility, prevents repeated HUD DOM rebuilds, stabilizes hero cards on iOS touch interaction, and advances 5\u00d7 gameplay in smaller simulation steps to reduce visual stutter. Existing saved sessions are preserved."
 }

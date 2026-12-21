@@ -188,3 +188,13 @@ Restores per-hero placed/max tower counts on the three hero cards, shown as smal
 - Kept the footer as one compact, centered line with a subtle separator.
 - Preserved all V3.5.19 gameplay, maps, tower limits, and menu behavior.
 - Updated app metadata and service-worker cache namespace to 3.5.20.
+
+
+## Version 3.5.29
+- Redesigned tower capacity indicators as up to ten readable segments with an exact numeric count; the segments span the full width under each hero card.
+- Capacity indicator DOM is rebuilt only when a tower count or map limit changes, preventing repeated animation restarts and unnecessary repaints.
+- Upgrade button markup is cached and replaced only when its visible state changes.
+- Removed transform scaling from active/dragged hero cards to avoid iOS Safari/WebKit compositor glitches during touch interaction.
+- 5× mode now advances simulation in small fixed-size substeps and refreshes the HUD once per rendered frame, reducing large simulation jumps and UI churn.
+- Preserved both maps, their existing per-hero tower limits (Wall Street 5, Silicon Valley 10), starting resources, game content, and saved-game format.
+- Updated app metadata, service-worker cache namespace, and version.json to 3.5.29.
