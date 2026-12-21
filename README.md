@@ -1,5 +1,11 @@
-# JENSEN'S DOWNFALL — Version 3.5.32
+# JENSEN'S DOWNFALL — Version 3.5.34
 
+
+## Version 3.5.34
+- Optically re-centered the JD AI-Core emblem inside its square app-icon artwork; the same centered icon is used in the main menu and in-game header.
+- Centered the in-game “TOWER DEFENSE” subtitle directly beneath the JENSEN’S DOWNFALL title.
+- Replaced the character/road menu backdrop with a restrained green-lit data-center, semiconductor-chip and rising stock-chart background.
+- Refreshed iPhone, Android and browser icon assets from the approved original JD AI-Core design. Gameplay, map balance, saves and controls are unchanged.
 
 ## Version 3.5.32
 - Added the original JD AI-Core emblem, generated specifically for Jensen’s Downfall from the approved eye/circuit visual direction.
