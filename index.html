@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#101c2c">
-<meta name="app-version" content="3.5.27">
+<meta name="app-version" content="3.5.28">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Jensen's Downfall">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>JENSEN'S DOWNFALL — Version 3.5.27</title>
+<title>JENSEN'S DOWNFALL — Version 3.5.28</title>
 <style>
 :root{color-scheme:dark;--navy:#111c2c;--navy2:#192a40;--panel:#1b2d42;--panel2:#243b54;--line:#3a5772;--ink:#f7fbff;--muted:#a9bfd3;--gold:#ffca66;--green:#73e6a8;--cyan:#62dff0;--red:#ff7583;--violet:#b8a2ff;--shadow:0 6px 20px #0007}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1522;color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}body{touch-action:manipulation}.app{position:relative;height:100dvh;height:100svh;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:6px;padding:calc(env(safe-area-inset-top) + 5px) 9px calc(env(safe-area-inset-bottom) + 7px);background:radial-gradient(ellipse at 50% -18%,#284b65 0,#14253a 43%,#0b1522 100%);overflow:hidden}
@@ -541,7 +541,7 @@ body{min-height:var(--jd-app-height,100dvh);}
 /* Critical: #menu display:flex!important has higher specificity than the generic .hidden rule. */
 #menu.hidden{display:none !important;visibility:hidden !important;pointer-events:none !important}
 #menu:not(.hidden){display:flex !important;visibility:visible !important;pointer-events:auto !important}
-/* V3.5.27 — NVIDIA-branded header; version remains in the main-menu watermark only. */
+/* V3.5.28 — NVIDIA-branded header; version remains in the main-menu watermark only. */
 /* V3.5.24 — notifications float above the layout and never resize the playfield. */
 .toast{
   position:absolute !important;
@@ -606,7 +606,7 @@ body{min-height:var(--jd-app-height,100dvh);}
 
 
 
-/* V3.5.27 — bring the NVIDIA game-header identity into the main-menu hero. */
+/* V3.5.28 — bring the NVIDIA game-header identity into the main-menu hero. */
 #menu .menu-hero{
   display:flex !important;
   align-items:center !important;
@@ -754,7 +754,7 @@ body{min-height:var(--jd-app-height,100dvh);}
       <div class="character-strip"><img src="trump_crop.png" alt=""><img src="jensen_crop.png" alt=""><img src="elon_crop.png" alt=""><span><b id="heroStripTitle">YOUR HEROES</b>Trump · Jensen · Elon<br><span id="heroStripText">Three heroes · individual weapons · unique abilities.</span></span></div>
       <div class="menu-start"><button type="button" id="resumeBtn" class="resume-button hidden" onclick="window.JD_MENU_ACTION && window.JD_MENU_ACTION('resume')">SPIEL FORTSETZEN ↗</button><button type="button" id="start" data-menu-action="new-game" onclick="window.JD_MENU_ACTION && window.JD_MENU_ACTION('new-game')">START NEW GAME ▶</button></div>
       <div class="menu-tools menu-tools-main"><button id="faqBtn">FAQ · HOW TO PLAY</button><button id="menuSettingsBtn">⚙ EINSTELLUNGEN</button></div>
-      <div class="menu-version-watermark" aria-label="Game version and copyright"><span class="version-line">JENSEN’S DOWNFALL · V3.5.27</span><span class="copyright-line">© 2026 JENSEN’S DOWNFALL</span></div>
+      <div class="menu-version-watermark" aria-label="Game version and copyright"><span class="version-line">JENSEN’S DOWNFALL · V3.5.28</span><span class="copyright-line">© 2026 JENSEN’S DOWNFALL</span></div>
       <div class="menu-foot" id="menuFoot">Original tower-defense world · 6 upgrade levels · boss agents · auto-save · sound · 1× to 5× speed</div>
     </div>
   </div>
@@ -778,7 +778,7 @@ body{min-height:var(--jd-app-height,100dvh);}
 <script>
 (()=>{'use strict';
 
-const APP_VERSION='3.5.27';
+const APP_VERSION='3.5.28';
 let swRegistration=null, updateAvailableVersion=null, updateCheckBusy=false, updateApplying=false;
 function versionParts(value){
   const match=String(value||'').trim().match(/^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/);
@@ -940,8 +940,8 @@ if(window.screen&&window.screen.orientation&&window.screen.orientation.addEventL
 const $=id=>document.getElementById(id),canvas=$('game'),ctx=canvas.getContext('2d');
 // V3.5.17: Wall Street allows 5 towers per hero; Silicon Valley allows 10.
 const maps=[
- {key:'wall',name:'WALL STREET',short:'WALL STREET',nameDe:'WALL STREET · FINANZDISTRIKT',nameEn:'WALL STREET · FINANCIAL DISTRICT',descDe:'Finanzviertel · freie Bauflächen',descEn:'Financial district · open build zones',detailDe:'FINANZDISTRIKT · NORMAL',detailEn:'FINANCIAL DISTRICT · NORMAL',waves:50,difficultyDe:'NORMAL',difficultyEn:'NORMAL',multiplier:1.00,startCash:850,startLives:120,maxPerType:5,image:'map_wall_street.jpg',path:[[0,.411],[.082,.411],[.184,.413],[.265,.357],[.360,.330],[.464,.327],[.564,.344],[.579,.442],[.540,.521],[.437,.528],[.359,.579],[.359,.682],[.450,.719],[.554,.718],[.658,.717],[.715,.636],[.801,.594],[.904,.589],[1,.561]]},
- {key:'silicon',name:'SILICON VALLEY',short:'SILICON VALLEY',nameDe:'SILICON VALLEY · TECH CORRIDOR',nameEn:'SILICON VALLEY · TECH CORRIDOR',descDe:'Tech-Campus · klare Zickzack-Route',descEn:'Tech campus · clean zigzag route',detailDe:'TECH CORRIDOR · SCHWER',detailEn:'TECH CORRIDOR · HARD',waves:100,difficultyDe:'SCHWER',difficultyEn:'HARD',multiplier:1.45,startCash:780,startLives:105,maxPerType:10,image:'map_silicon_valley.jpg',path:[[0,.283],[.119,.286],[.228,.271],[.315,.239],[.429,.239],[.544,.241],[.604,.307],[.566,.393],[.486,.438],[.372,.442],[.319,.522],[.356,.614],[.471,.615],[.550,.652],[.663,.653],[.743,.723],[.842,.755],[.938,.764],[1,.781]]}
+ {key:'wall',name:'WALL STREET',short:'WALL STREET',nameDe:'WALL STREET · FINANZDISTRIKT',nameEn:'WALL STREET · FINANCIAL DISTRICT',descDe:'Finanzviertel · freie Bauflächen',descEn:'Financial district · open build zones',detailDe:'FINANZDISTRIKT · NORMAL',detailEn:'FINANCIAL DISTRICT · NORMAL',waves:50,difficultyDe:'NORMAL',difficultyEn:'NORMAL',multiplier:1.00,startCash:1000,startLives:100,maxPerType:5,image:'map_wall_street.jpg',path:[[0,.411],[.082,.411],[.184,.413],[.265,.357],[.360,.330],[.464,.327],[.564,.344],[.579,.442],[.540,.521],[.437,.528],[.359,.579],[.359,.682],[.450,.719],[.554,.718],[.658,.717],[.715,.636],[.801,.594],[.904,.589],[1,.561]]},
+ {key:'silicon',name:'SILICON VALLEY',short:'SILICON VALLEY',nameDe:'SILICON VALLEY · TECH CORRIDOR',nameEn:'SILICON VALLEY · TECH CORRIDOR',descDe:'Tech-Campus · klare Zickzack-Route',descEn:'Tech campus · clean zigzag route',detailDe:'TECH CORRIDOR · SCHWER',detailEn:'TECH CORRIDOR · HARD',waves:100,difficultyDe:'SCHWER',difficultyEn:'HARD',multiplier:1.45,startCash:1000,startLives:100,maxPerType:10,image:'map_silicon_valley.jpg',path:[[0,.283],[.119,.286],[.228,.271],[.315,.239],[.429,.239],[.544,.241],[.604,.307],[.566,.393],[.486,.438],[.372,.442],[.319,.522],[.356,.614],[.471,.615],[.550,.652],[.663,.653],[.743,.723],[.842,.755],[.938,.764],[1,.781]]}
 ];
 const heroes={
  trump:{name:'TRUMP',full:'TRUMP',cost:180,color:'#ff7888',damage:24,rate:.86,range:142,kind:'shock',role:'Flächenschaden',ability:'RALLY SHOCKWAVE'},

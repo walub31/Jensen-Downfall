@@ -1,4 +1,9 @@
-# JENSEN'S DOWNFALL — Version 3.5.27
+# JENSEN'S DOWNFALL — Version 3.5.28
+
+## Version 3.5.28
+- Standardized new-game starting resources on both maps: **$1,000 cash** and **100 lives** for Wall Street and Silicon Valley.
+- Existing saved games are not reset; the new values apply when starting a new game.
+- No other gameplay, map, balance, or layout changes.
 
 ## Version 3.5.26
 - Updated the main-menu hero to match the NVIDIA-inspired in-game header: green NVIDIA badge, slim divider, JENSEN'S DOWNFALL title, and TOWER DEFENSE subtitle.
