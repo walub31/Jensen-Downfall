@@ -1,5 +1,5 @@
 {
-  "version": "3.5.26",
+  "version": "3.5.27",
   "name": "Jensen's Downfall",
-  "update": "V3.5.26 brings the NVIDIA identity into the main-menu hero with the same green badge, divider, title, and TOWER DEFENSE subtitle as the in-game header. Maps, character strip, start/resume controls, settings, and game logic are unchanged."
+  "update": "V3.5.27 corrects the Settings language labels and helper text in both German and English, and localizes the language choices as Deutsch/Englisch or German/English. No gameplay or layout changes."
 }

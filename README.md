@@ -1,9 +1,14 @@
-# JENSEN'S DOWNFALL — Version 3.5.26
+# JENSEN'S DOWNFALL — Version 3.5.27
 
 ## Version 3.5.26
 - Updated the main-menu hero to match the NVIDIA-inspired in-game header: green NVIDIA badge, slim divider, JENSEN'S DOWNFALL title, and TOWER DEFENSE subtitle.
 - Retained the existing subtle map-photo background and green market/candlestick accent in the hero panel.
 - Kept map selection, hero strip, Resume / Start buttons, FAQ, Settings, version watermark, and all gameplay systems unchanged.
+
+## Version 3.5.27
+- Corrected the Settings language heading and helper text: German shows **SPRACHE** / **Deutsch oder Englisch**; English shows **LANGUAGE** / **Choose German or English**.
+- Localized the language dropdown choices to **Deutsch / Englisch** in German and **German / English** in English, including the accessible label.
+- No gameplay, map, layout, or control changes.
 
 ## Version 3.5.25
 - Replaced the yellow JD header badge with a compact NVIDIA-inspired green eye badge and NVIDIA wordmark, matching the approved reference layout.
