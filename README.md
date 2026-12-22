@@ -1,4 +1,17 @@
-# JENSEN'S DOWNFALL — Version 3.5.42
+# JENSEN'S DOWNFALL — Version 3.5.43
+
+## Version 3.5.43
+- Rebalanced both campaigns: **Wall Street is HARD (50 waves)** and **Silicon Valley is VERY HARD (100 waves)**.
+- Increased enemy base health and late-wave scaling, raised wave sizes and tightened spawn pacing so tower count and late-game damage are challenged.
+- Reworked the enemy roster cadence: runners, armored heavies, hackers, stealth infiltrators, drones, helicopters, saboteurs and (on Silicon Valley) jets appear earlier or more regularly.
+- Added the **Saboteur** specialist. Its electronic jammer disrupts nearby towers for short bursts; hackers also use a stronger, more reliable disruption pulse.
+- Regular bosses have higher health and class-specific durability. The Juggernaut and Iron Warlord are more resilient; Shadow Director and Sky Commander retain distinct roles.
+- Final bosses have more health, stronger armor, faster movement, more active shield phases and more frequent tower-disruption pulses. Silicon Valley's final encounter can disrupt two nearby high-investment towers.
+- Tuned Trump, Jensen and Elon base damage and power scaling modestly downward so upgrades, target priorities and hero combinations matter throughout both campaigns.
+- Increased wave-clear and defeat rewards to keep the higher pressure financially playable.
+- Reworked enemy canvas artwork with animated walking silhouettes and distinct spy/operative identities: tailored undercover agents, sprinting couriers, plated heavies, laptop-equipped hackers, hooded infiltrators, jammer saboteurs, drones, helicopters and jets.
+- Preserved save format, campaign lengths, tower limits, maps, update checker and mobile/desktop layouts.
+- Synchronized HTML metadata, runtime, service worker, version.json, visible version watermark and changelog to 3.5.43.
 
 ## Version 3.5.42
 - Unified **Resume Game** and **Start New Game** as matching primary menu buttons.

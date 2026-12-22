@@ -1,5 +1,5 @@
 {
-  "version": "3.5.42",
+  "version": "3.5.43",
   "name": "Jensen's Downfall",
-  "update": "Unified the Resume Game and Start New Game actions. Both primary menu buttons now use the same flex width, height constraints, spacing, padding, border, radius, typography and orange gradient style. Removed the Resume-only sizing and margin class. Version watermark remains dynamic and all version identifiers are synchronized to 3.5.42."
+  "update": "Complete difficulty rebalance of both campaigns. Wall Street is now HARD and Silicon Valley VERY HARD, with steeper enemy health growth, larger and more varied waves, earlier specialist/air spawns, tougher boss armor and final-boss phases. Tower base damage and power scaling were modestly tuned to keep placement and upgrades meaningful. Added saboteur jammer enemies and refreshed operative silhouettes: undercover agents, runners, heavy armor, hackers, stealth infiltrators and saboteurs now have distinct animated equipment and shapes. Main-menu update checker and all existing saves/settings are preserved."
 }
