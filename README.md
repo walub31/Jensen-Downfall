@@ -1,11 +1,17 @@
-# JENSEN'S DOWNFALL — Version 3.5.39
+# JENSEN'S DOWNFALL — Version 3.5.40
+
+## Version 3.5.40
+- Fixed the version mismatch: the in-game JavaScript version, HTML metadata, version.json and service-worker cache namespace now all identify version 3.5.40.
+- Reworked the in-app update action to recognize when the target service worker is already active instead of waiting indefinitely for a new waiting worker.
+- Activation confirmation now checks both the page controller and registration's active worker, avoiding a missed controllerchange event.
+- The update button returns a clear retry message when GitHub Pages or the connection is not ready; the current game remains open and the save is preserved.
+- Preserved the calm green MARKET LIVE label and the existing scrolling ticker.
+- No gameplay balance, map, tower, targeting, save-format or control changes.
 
 ## Version 3.5.39
 - Removed the red pulsing animation, red border glow and red live indicator from the MARKET LIVE label.
 - Restored a calm, static green label and indicator; the scrolling simulated market ticker and its positive/negative price colors remain unchanged.
 - No gameplay, maps, balance, saves, controls or layout behavior changed.
-
-# JENSEN'S DOWNFALL — Version 3.5.39
 
 ## Version 3.5.38
 - Verified and hardened per-tower targeting priorities for Trump, Jensen and Elon.

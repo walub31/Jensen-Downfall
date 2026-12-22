@@ -1,5 +1,5 @@
 {
-  "version": "3.5.39",
+  "version": "3.5.40",
   "name": "Jensen's Downfall",
-  "update": "Removed the red pulsing animation and red glow from the MARKET LIVE label. The label is now calm green; the scrolling simulated market ticker and its green/red price movements remain unchanged."
+  "update": "Fixed the in-app updater: the game, HTML metadata and service worker now share version 3.5.40. The update action detects when the target service worker is already active, confirms activation by polling both the active worker and page controller, and reloads only after the new version is available. Preserved the calm green MARKET LIVE label and the scrolling market ticker."
 }
