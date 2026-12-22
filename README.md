@@ -1,4 +1,13 @@
-# JENSEN'S DOWNFALL — Version 3.5.37
+# JENSEN'S DOWNFALL — Version 3.5.38
+
+## Version 3.5.38
+- Verified and hardened per-tower targeting priorities for Trump, Jensen and Elon.
+- FIRST deterministically chooses the living enemy furthest along the route; LAST chooses the living enemy least advanced on the route.
+- STRONGEST now prioritizes maximum enemy health (enemy class strength), then remaining health, then route progress; this avoids switching away from a high-HP enemy class merely because it has already taken damage.
+- Invalid or missing saved target modes normalize safely to FIRST; target modes remain persisted per tower.
+- Target button now shows a clear description for the selected priority and gives feedback when cycled.
+- Added a test-only deterministic target probe covering all three heroes and all three modes.
+- Gameplay balance, maps, desktop/mobile layout and other controls unchanged.
 
 ## Version 3.5.37
 - Added a dedicated desktop browser layout for mouse-driven PCs: a centered wide app shell, full-height game arena and a dedicated control sidebar.

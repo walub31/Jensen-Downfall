@@ -1,5 +1,5 @@
 {
-  "version": "3.5.37",
+  "version": "3.5.38",
   "name": "Jensen's Downfall",
-  "update": "Added a dedicated responsive desktop layout for mouse-driven browsers: centered wide application shell, large game arena and a scrollable control sidebar. Existing pointer-based mouse/touch interaction supports tower selection, drag-and-drop placement, upgrades, target/ability/sell, waves, speed and pause. The landscape rotate notice and portrait orientation lock now apply only to touch-first compact devices; desktop browsers and desktop PWAs can use landscape. PWA manifest orientation changed to any. Mobile portrait layout, game logic, map balance and saves remain unchanged."
+  "update": "Hardened per-tower target priorities. FIRST now deterministically selects the enemy furthest along the route; LAST selects the least advanced; STRONGEST prioritizes the enemy class with the highest maximum HP, then remaining HP. Invalid/missing saved modes normalize to FIRST. Added clear target-mode hints and deterministic target selection feedback. Added a test-only target-mode probe for Trump, Jensen and Elon. Game balance, maps, desktop/mobile layouts, and controls otherwise unchanged."
 }
