@@ -1,4 +1,11 @@
-# JENSEN'S DOWNFALL — Version 3.5.38
+# JENSEN'S DOWNFALL — Version 3.5.39
+
+## Version 3.5.39
+- Removed the red pulsing animation, red border glow and red live indicator from the MARKET LIVE label.
+- Restored a calm, static green label and indicator; the scrolling simulated market ticker and its positive/negative price colors remain unchanged.
+- No gameplay, maps, balance, saves, controls or layout behavior changed.
+
+# JENSEN'S DOWNFALL — Version 3.5.39
 
 ## Version 3.5.38
 - Verified and hardened per-tower targeting priorities for Trump, Jensen and Elon.

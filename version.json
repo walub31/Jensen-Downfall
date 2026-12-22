@@ -1,5 +1,5 @@
 {
-  "version": "3.5.38",
+  "version": "3.5.39",
   "name": "Jensen's Downfall",
-  "update": "Hardened per-tower target priorities. FIRST now deterministically selects the enemy furthest along the route; LAST selects the least advanced; STRONGEST prioritizes the enemy class with the highest maximum HP, then remaining HP. Invalid/missing saved modes normalize to FIRST. Added clear target-mode hints and deterministic target selection feedback. Added a test-only target-mode probe for Trump, Jensen and Elon. Game balance, maps, desktop/mobile layouts, and controls otherwise unchanged."
+  "update": "Removed the red pulsing animation and red glow from the MARKET LIVE label. The label is now calm green; the scrolling simulated market ticker and its green/red price movements remain unchanged."
 }
