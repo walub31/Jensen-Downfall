@@ -1,4 +1,12 @@
-# JENSEN'S DOWNFALL — Version 3.5.36
+# JENSEN'S DOWNFALL — Version 3.5.37
+
+## Version 3.5.37
+- Added a dedicated desktop browser layout for mouse-driven PCs: a centered wide app shell, full-height game arena and a dedicated control sidebar.
+- The desktop main menu uses a wide two-column layout with the selected JD branding banner and map cards.
+- Existing pointer-event controls support desktop mouse selection, click-to-place, drag-and-drop hero placement, tower selection, upgrades, target mode, special ability, selling, wave start, auto-wave, speed and pause.
+- Desktop browsers and desktop PWAs are allowed to use landscape; the portrait/rotation guard and orientation lock remain for touch-first compact phones/tablets.
+- PWA manifest orientation changed to `any` so installed desktop builds are not forced into portrait.
+- Mobile portrait layout, gameplay, map balance, saves and translations remain unchanged.
 
 ## Version 3.5.36
 - Integrated the approved combined **JD Defense** emblem (silver JD monogram with the minimal green defense/target element) as the shared app and in-game icon.
