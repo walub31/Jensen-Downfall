@@ -1,5 +1,5 @@
 /* Jensen's Downfall PWA updater — keep this filename exactly as sw.js. */
-const APP_VERSION = '3.5.41';
+const APP_VERSION = '3.5.42';
 const CACHE_PREFIX = 'jd-runtime-';
 const CACHE_NAME = CACHE_PREFIX + APP_VERSION;
 

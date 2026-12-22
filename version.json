@@ -1,5 +1,5 @@
 {
-  "version": "3.5.41",
+  "version": "3.5.42",
   "name": "Jensen's Downfall",
-  "update": "Added a manual update center to the main menu and in-game Settings. Both show the installed version and a live status: not checked, checking, up to date, update available, server deployment pending, offline or error. The buttons can apply a detected update directly. The bottom version watermark now uses the same runtime version instead of a hard-coded old value. All version identifiers are synchronized to 3.5.41."
+  "update": "Unified the Resume Game and Start New Game actions. Both primary menu buttons now use the same flex width, height constraints, spacing, padding, border, radius, typography and orange gradient style. Removed the Resume-only sizing and margin class. Version watermark remains dynamic and all version identifiers are synchronized to 3.5.42."
 }

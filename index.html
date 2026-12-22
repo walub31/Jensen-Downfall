@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#101c2c">
-<meta name="app-version" content="3.5.41">
+<meta name="app-version" content="3.5.42">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="jd-app-icon-180.png">
 <link rel="preload" as="image" href="jd-menu-banner.webp">
 <link rel="icon" type="image/png" sizes="192x192" href="jd-app-icon-192.png">
-<title>JENSEN'S DOWNFALL — Version 3.5.41</title>
+<title>JENSEN'S DOWNFALL — Version 3.5.42</title>
 <style>
 :root{color-scheme:dark;--navy:#111c2c;--navy2:#192a40;--panel:#1b2d42;--panel2:#243b54;--line:#3a5772;--ink:#f7fbff;--muted:#a9bfd3;--gold:#ffca66;--green:#73e6a8;--cyan:#62dff0;--red:#ff7583;--violet:#b8a2ff;--shadow:0 6px 20px #0007}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1522;color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}body{touch-action:manipulation}.app{position:relative;height:100dvh;height:100svh;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:6px;padding:calc(env(safe-area-inset-top) + 5px) 9px calc(env(safe-area-inset-bottom) + 7px);background:radial-gradient(ellipse at 50% -18%,#284b65 0,#14253a 43%,#0b1522 100%);overflow:hidden}
@@ -927,6 +927,33 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
  #menu .menu-tools{grid-area:auto!important;grid-column:auto!important;grid-row:auto!important}
 }
 
+
+/* V3.5.42 — Resume and Start actions share exactly the same button box and visual style. */
+#menu .menu-start{align-items:stretch!important}
+#menu .menu-start > button{
+  flex:1 1 0!important;
+  width:auto!important;
+  min-width:0!important;
+  max-width:none!important;
+  height:auto!important;
+  min-height:clamp(48px,6.2dvh,60px)!important;
+  margin:0!important;
+  padding:7px 6px!important;
+  box-sizing:border-box!important;
+  align-self:stretch!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  border:0!important;
+  border-radius:12px!important;
+  background:linear-gradient(135deg,#ffe18c,#ffa949)!important;
+  color:#1d2b37!important;
+  font-weight:1000!important;
+  font-size:clamp(9px,2.5vw,12px)!important;
+  line-height:1.2!important;
+  box-shadow:0 4px 12px #d4863755!important;
+}
+
 </style>
 </head>
 <body>
@@ -996,7 +1023,7 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
       <div class="map-grid" id="maps"></div>
       <div class="map-details"><span id="mapDetail">Finanzdistrikt · Market Live</span><strong id="mapWaveDetail">20 WELLEN</strong></div>
       <div class="character-strip"><img src="trump_crop.png" alt=""><img src="jensen_crop.png" alt=""><img src="elon_crop.png" alt=""><span><b id="heroStripTitle">YOUR HEROES</b>Trump · Jensen · Elon<br><span id="heroStripText">Three heroes · individual weapons · unique abilities.</span></span></div>
-      <div class="menu-start"><button type="button" id="resumeBtn" class="resume-button hidden" onclick="window.JD_MENU_ACTION && window.JD_MENU_ACTION('resume')">SPIEL FORTSETZEN ↗</button><button type="button" id="start" data-menu-action="new-game" onclick="window.JD_MENU_ACTION && window.JD_MENU_ACTION('new-game')">START NEW GAME ▶</button></div>
+      <div class="menu-start"><button type="button" id="resumeBtn" class="hidden" onclick="window.JD_MENU_ACTION && window.JD_MENU_ACTION('resume')">SPIEL FORTSETZEN ↗</button><button type="button" id="start" data-menu-action="new-game" onclick="window.JD_MENU_ACTION && window.JD_MENU_ACTION('new-game')">START NEW GAME ▶</button></div>
       <div class="menu-tools-group">
         <div class="menu-tools menu-tools-main"><button id="faqBtn">FAQ · HOW TO PLAY</button><button id="menuSettingsBtn">⚙ EINSTELLUNGEN</button></div>
         <div class="update-check-panel" id="menuUpdatePanel">
@@ -1004,7 +1031,7 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
           <button type="button" id="menuUpdateCheckBtn">UPDATE PRÜFEN</button>
         </div>
       </div>
-      <div class="menu-version-watermark" aria-label="Game version and copyright"><span class="version-line" id="menuVersionLine">JENSEN’S DOWNFALL · V3.5.41</span><span class="copyright-line">© 2026 JENSEN’S DOWNFALL</span></div>
+      <div class="menu-version-watermark" aria-label="Game version and copyright"><span class="version-line" id="menuVersionLine">JENSEN’S DOWNFALL · V3.5.42</span><span class="copyright-line">© 2026 JENSEN’S DOWNFALL</span></div>
       <div class="menu-foot" id="menuFoot">Original tower-defense world · 6 upgrade levels · boss agents · auto-save · sound · 1× to 5× speed</div>
     </div>
   </div>
@@ -1032,7 +1059,7 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
 <script>
 (()=>{'use strict';
 
-const APP_VERSION='3.5.41';
+const APP_VERSION='3.5.42';
 let swRegistration=null, updateAvailableVersion=null, updateCheckBusy=false, updateApplying=false, updateCheckState='idle', updateCheckServerVersion=null;
 function renderUpdateCheckUi(state=updateCheckState,serverVersion=updateCheckServerVersion){
   updateCheckState=state;updateCheckServerVersion=serverVersion||null;

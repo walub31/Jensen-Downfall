@@ -1,4 +1,12 @@
-# JENSEN'S DOWNFALL — Version 3.5.41
+# JENSEN'S DOWNFALL — Version 3.5.42
+
+## Version 3.5.42
+- Unified **Resume Game** and **Start New Game** as matching primary menu buttons.
+- Both buttons now share identical flex sizing, width behavior, height constraints, spacing, padding, border, radius, typography and orange gradient styling.
+- Removed the Resume-only sizing and bottom-margin class so it cannot make that button differ from Start New Game.
+- Kept the Resume button's saved-game visibility logic unchanged.
+- Synchronized HTML metadata, document title, runtime JavaScript, service-worker cache namespace, version.json, menu watermark and changelog to 3.5.42.
+- No gameplay, maps, balance, saves, update-check UI or controls changed.
 
 ## Version 3.5.41
 - Added a manual update center to the main menu and the in-game Settings screen.
