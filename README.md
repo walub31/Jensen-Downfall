@@ -1,4 +1,12 @@
-# JENSEN'S DOWNFALL — Version 3.5.40
+# JENSEN'S DOWNFALL — Version 3.5.41
+
+## Version 3.5.41
+- Added a manual update center to the main menu and the in-game Settings screen.
+- Both update panels display the installed app version and a clear status: not checked, checking, up to date, update available, server still deploying, offline, or check failed.
+- When a newer version is found, the same control changes to **UPDATE NOW / JETZT AKTUALISIEREN** and starts the existing safe update flow.
+- The version watermark at the bottom of the main menu is now populated from the runtime version, preventing a stale hard-coded label.
+- Synchronized HTML metadata, document title, runtime JavaScript, service-worker cache namespace, version.json and changelog to 3.5.41.
+- Preserved gameplay, maps, balance, saves, targeting and the calm green MARKET LIVE ticker.
 
 ## Version 3.5.40
 - Fixed the version mismatch: the in-game JavaScript version, HTML metadata, version.json and service-worker cache namespace now all identify version 3.5.40.

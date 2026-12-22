@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#101c2c">
-<meta name="app-version" content="3.5.40">
+<meta name="app-version" content="3.5.41">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="jd-app-icon-180.png">
 <link rel="preload" as="image" href="jd-menu-banner.webp">
 <link rel="icon" type="image/png" sizes="192x192" href="jd-app-icon-192.png">
-<title>JENSEN'S DOWNFALL — Version 3.5.40</title>
+<title>JENSEN'S DOWNFALL — Version 3.5.41</title>
 <style>
 :root{color-scheme:dark;--navy:#111c2c;--navy2:#192a40;--panel:#1b2d42;--panel2:#243b54;--line:#3a5772;--ink:#f7fbff;--muted:#a9bfd3;--gold:#ffca66;--green:#73e6a8;--cyan:#62dff0;--red:#ff7583;--violet:#b8a2ff;--shadow:0 6px 20px #0007}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#0b1522;color:var(--ink);font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overscroll-behavior:none}body{touch-action:manipulation}.app{position:relative;height:100dvh;height:100svh;width:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:6px;padding:calc(env(safe-area-inset-top) + 5px) 9px calc(env(safe-area-inset-bottom) + 7px);background:radial-gradient(ellipse at 50% -18%,#284b65 0,#14253a 43%,#0b1522 100%);overflow:hidden}
@@ -898,6 +898,35 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
 .marketbar{border-color:#405b70!important;box-shadow:inset 0 0 12px #0006!important}
 .marketlabel{background:#183c46!important;color:#80ebbd!important;border-right-color:#52736d!important;animation:none!important;box-shadow:none!important}
 .marketlabel .live-dot{background:#71e5a5!important;box-shadow:none!important}
+
+/* V3.5.41 — shared manual update check in main menu and in-game settings. */
+.menu-tools-group{display:flex;flex-direction:column;gap:7px;min-width:0;width:100%}
+.update-check-panel{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0;padding:8px 10px;border:1px solid #4d826f;border-radius:11px;background:linear-gradient(135deg,#173b3b,#142b40);box-shadow:inset 0 1px 0 #ffffff0b}
+.update-check-copy{min-width:0;flex:1}
+.update-check-copy b{display:block;color:#9af0c1;font-size:8px;letter-spacing:1px;font-weight:1000}
+.update-check-copy span{display:block;margin-top:3px;color:#d0e2ec;font-size:8px;line-height:1.3;overflow-wrap:anywhere}
+.update-check-panel button{flex:0 0 auto;min-height:31px;padding:6px 9px;border:1px solid #76cda8;border-radius:8px;background:linear-gradient(135deg,#28644f,#1c4a43);color:#eafff4;font-size:8px;font-weight:1000;letter-spacing:.3px;white-space:nowrap}
+.update-check-panel button:disabled{opacity:.55}
+.settings-modal .update-check-panel{margin:9px 0}
+#menu .menu-tools-group{position:relative;z-index:5;pointer-events:auto}
+#menu .update-check-panel{width:100%;flex:0 0 auto}
+#menu .update-check-panel button{cursor:pointer;touch-action:manipulation;pointer-events:auto}
+@media(max-width:390px){
+ .update-check-panel{gap:6px;padding:7px 8px}
+ .update-check-copy b{font-size:7px}
+ .update-check-copy span{font-size:7px}
+ .update-check-panel button{font-size:7px;padding:6px 7px;min-height:30px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #menu .menu-tools-group{grid-column:1 / -1!important;grid-row:5!important}
+ #menu .menu-version-watermark{grid-column:1 / -1!important;grid-row:6!important}
+ #menu .menu-modal{grid-template-rows:auto auto 1fr auto auto auto!important}
+}
+@media(min-width:900px) and (min-height:620px) and (pointer:fine) and (hover:hover){
+ #menu .menu-tools-group{grid-area:tools!important;grid-column:2!important;grid-row:4!important;align-self:end!important}
+ #menu .menu-tools{grid-area:auto!important;grid-column:auto!important;grid-row:auto!important}
+}
+
 </style>
 </head>
 <body>
@@ -968,8 +997,14 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
       <div class="map-details"><span id="mapDetail">Finanzdistrikt · Market Live</span><strong id="mapWaveDetail">20 WELLEN</strong></div>
       <div class="character-strip"><img src="trump_crop.png" alt=""><img src="jensen_crop.png" alt=""><img src="elon_crop.png" alt=""><span><b id="heroStripTitle">YOUR HEROES</b>Trump · Jensen · Elon<br><span id="heroStripText">Three heroes · individual weapons · unique abilities.</span></span></div>
       <div class="menu-start"><button type="button" id="resumeBtn" class="resume-button hidden" onclick="window.JD_MENU_ACTION && window.JD_MENU_ACTION('resume')">SPIEL FORTSETZEN ↗</button><button type="button" id="start" data-menu-action="new-game" onclick="window.JD_MENU_ACTION && window.JD_MENU_ACTION('new-game')">START NEW GAME ▶</button></div>
-      <div class="menu-tools menu-tools-main"><button id="faqBtn">FAQ · HOW TO PLAY</button><button id="menuSettingsBtn">⚙ EINSTELLUNGEN</button></div>
-      <div class="menu-version-watermark" aria-label="Game version and copyright"><span class="version-line">JENSEN’S DOWNFALL · V3.5.38</span><span class="copyright-line">© 2026 JENSEN’S DOWNFALL</span></div>
+      <div class="menu-tools-group">
+        <div class="menu-tools menu-tools-main"><button id="faqBtn">FAQ · HOW TO PLAY</button><button id="menuSettingsBtn">⚙ EINSTELLUNGEN</button></div>
+        <div class="update-check-panel" id="menuUpdatePanel">
+          <div class="update-check-copy"><b>UPDATE & VERSION</b><span id="menuUpdateStatus">Version 3.5.41 · Noch nicht geprüft</span></div>
+          <button type="button" id="menuUpdateCheckBtn">UPDATE PRÜFEN</button>
+        </div>
+      </div>
+      <div class="menu-version-watermark" aria-label="Game version and copyright"><span class="version-line" id="menuVersionLine">JENSEN’S DOWNFALL · V3.5.41</span><span class="copyright-line">© 2026 JENSEN’S DOWNFALL</span></div>
       <div class="menu-foot" id="menuFoot">Original tower-defense world · 6 upgrade levels · boss agents · auto-save · sound · 1× to 5× speed</div>
     </div>
   </div>
@@ -978,6 +1013,10 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
       <div class="faq-head"><h2 id="settingsTitle">⚙ EINSTELLUNGEN</h2><button class="iconbtn" id="settingsClose" aria-label="Close settings">✕</button></div>
       <div class="settings-row"><div><b id="settingsLanguageLabel">SPRACHE / LANGUAGE</b><small id="settingsLanguageHint">Deutsch oder English</small></div><label class="lang-control">🌐 <select id="languageSelect" aria-label="Language"><option value="de">🇩🇪 Deutsch</option><option value="en">🇬🇧 English</option></select></label></div>
       <div class="settings-row"><div><b id="settingsSoundLabel">TON & MUSIK</b><small id="settingsSoundHint">Musik und Soundeffekte</small></div><button class="iconbtn sound-toggle" id="soundBtn">🔊 TON AN</button></div>
+      <div class="update-check-panel" id="settingsUpdatePanel">
+        <div class="update-check-copy"><b>UPDATE & VERSION</b><span id="settingsUpdateStatus">Version 3.5.41 · Noch nicht geprüft</span></div>
+        <button type="button" id="settingsUpdateCheckBtn">UPDATE PRÜFEN</button>
+      </div>
       <div class="settings-actions"><button id="settingsFaqBtn">FAQ · SPIELANLEITUNG</button></div>
     </div>
   </div>
@@ -993,8 +1032,39 @@ body.app-ready #bootScreen{opacity:0;visibility:hidden}
 <script>
 (()=>{'use strict';
 
-const APP_VERSION='3.5.40';
-let swRegistration=null, updateAvailableVersion=null, updateCheckBusy=false, updateApplying=false;
+const APP_VERSION='3.5.41';
+let swRegistration=null, updateAvailableVersion=null, updateCheckBusy=false, updateApplying=false, updateCheckState='idle', updateCheckServerVersion=null;
+function renderUpdateCheckUi(state=updateCheckState,serverVersion=updateCheckServerVersion){
+  updateCheckState=state;updateCheckServerVersion=serverVersion||null;
+  const de=lang==='de';
+  const lines={
+    idle:de?`Version ${APP_VERSION} · Noch nicht geprüft`:`Version ${APP_VERSION} · Not checked yet`,
+    checking:de?'Suche auf GitHub Pages nach einer neuen Version …':'Checking GitHub Pages for a new version …',
+    current:de?`Version ${APP_VERSION} · Du bist auf dem aktuellen Stand.`:`Version ${APP_VERSION} · You are up to date.`,
+    available:de?`Version ${APP_VERSION} · Update ${serverVersion} verfügbar.`:`Version ${APP_VERSION} · Update ${serverVersion} available.`,
+    pending:de?`Der Server liefert noch Version ${serverVersion}. Bitte später erneut prüfen.`:`The server still reports version ${serverVersion}. Please check again shortly.`,
+    offline:de?'Keine Internetverbindung. Update-Prüfung nicht möglich.':'No internet connection. Update check unavailable.',
+    error:de?'Prüfung fehlgeschlagen. Bitte Verbindung prüfen und erneut versuchen.':'Check failed. Check your connection and try again.',
+    applying:de?`Update auf Version ${serverVersion} wird vorbereitet …`:`Preparing update to version ${serverVersion} …`
+  };
+  const labels={
+    idle:de?'UPDATE PRÜFEN':'CHECK FOR UPDATE',
+    checking:de?'PRÜFE …':'CHECKING …',
+    current:de?'ERNEUT PRÜFEN':'CHECK AGAIN',
+    available:de?'JETZT AKTUALISIEREN':'UPDATE NOW',
+    pending:de?'ERNEUT PRÜFEN':'CHECK AGAIN',
+    offline:de?'ERNEUT PRÜFEN':'TRY AGAIN',
+    error:de?'ERNEUT PRÜFEN':'TRY AGAIN',
+    applying:de?'UPDATE LÄUFT …':'UPDATING …'
+  };
+  for(const [statusId,buttonId] of [['menuUpdateStatus','menuUpdateCheckBtn'],['settingsUpdateStatus','settingsUpdateCheckBtn']]){
+    const status=$(statusId),button=$(buttonId);
+    if(status)status.textContent=lines[state]||lines.idle;
+    if(button){button.textContent=labels[state]||labels.idle;button.disabled=state==='checking'||state==='applying'}
+  }
+  const watermark=$('menuVersionLine');
+  if(watermark)watermark.textContent=`JENSEN’S DOWNFALL · V${APP_VERSION}`;
+}
 function versionParts(value){
   const match=String(value||'').trim().match(/^(\d+)\.(\d+)\.(\d+)(?:[-+].*)?$/);
   return match?match.slice(1,4).map(Number):null;
@@ -1010,6 +1080,7 @@ function freshReload(){
 }
 function showUpdateBanner(version){
   updateAvailableVersion=version;
+  renderUpdateCheckUi('available',version);
   const de=lang==='de';
   $('updateBannerTitle').textContent=de?'UPDATE VERFÜGBAR':'UPDATE AVAILABLE';
   $('updateBannerText').textContent=de?`Version ${version} ist bereit.`:`Version ${version} is ready.`;
@@ -1022,6 +1093,7 @@ function setUpdateRetry(messageDe,messageEn){
   $('updateBannerText').textContent=de?messageDe:messageEn;
   const btn=$('updateNowBtn');btn.disabled=false;btn.textContent=de?'ERNEUT VERSUCHEN':'TRY AGAIN';
   updateApplying=false;
+  if(updateAvailableVersion)renderUpdateCheckUi('available',updateAvailableVersion);
 }
 function waitForWaitingWorker(reg,timeout=16000){
   if(reg.waiting)return Promise.resolve(reg.waiting);
@@ -1066,6 +1138,7 @@ async function applyAvailableUpdate(){
   if(updateApplying||!updateAvailableVersion)return;
   updateApplying=true;
   const targetVersion=updateAvailableVersion;
+  renderUpdateCheckUi('applying',targetVersion);
   const btn=$('updateNowBtn');if(btn){btn.disabled=true;btn.textContent=lang==='de'?'BEREITE UPDATE VOR …':'PREPARING UPDATE …'}
   try{saveSession(true)}catch(e){}
   try{
@@ -1114,23 +1187,42 @@ async function applyAvailableUpdate(){
     setUpdateRetry('Das Update konnte gerade nicht sicher aktiviert werden. Dein Spiel läuft weiter und dein Spielstand bleibt erhalten. Bitte versuche es erneut.','The update could not be activated safely right now. Your game keeps running and your save is preserved. Please try again.');
   }
 }
-async function checkForAppUpdate(){
-  if(updateCheckBusy||!navigator.onLine||updateApplying)return;
+async function checkForAppUpdate(manual=false){
+  if(updateApplying)return;
+  if(updateCheckBusy)return;
+  if(!navigator.onLine){if(manual)renderUpdateCheckUi('offline');return}
   updateCheckBusy=true;
+  if(manual)renderUpdateCheckUi('checking');
   try{
-    const url=new URL('version.json',document.baseURI);url.searchParams.set('check',String(Date.now()));
+    const url=new URL('version.json',document.baseURI);
+    url.searchParams.set('check',String(Date.now()));
     const response=await fetch(url.toString(),{cache:'no-store',credentials:'same-origin',headers:{'Cache-Control':'no-cache','Pragma':'no-cache'}});
     if(!response.ok)throw new Error('version check unavailable');
     const data=await response.json();
-    const remoteVersion=data&&String(data.version||'');
-    if(remoteVersion&&isVersionNewer(remoteVersion,APP_VERSION)){
+    const remoteVersion=data&&String(data.version||'').trim();
+    if(!versionParts(remoteVersion))throw new Error('invalid version metadata');
+
+    if(isVersionNewer(remoteVersion,APP_VERSION)){
       showUpdateBanner(remoteVersion);
       if(swRegistration)swRegistration.update().catch(()=>{});
-    }else if(!updateApplying){
-      updateAvailableVersion=null;$('updateBanner').classList.add('hidden');
+    }else if(remoteVersion===APP_VERSION){
+      updateAvailableVersion=null;
+      $('updateBanner').classList.add('hidden');
+      renderUpdateCheckUi('current',remoteVersion);
+    }else{
+      // The new client may reach a CDN edge before version.json has finished deploying.
+      updateAvailableVersion=null;
+      $('updateBanner').classList.add('hidden');
+      renderUpdateCheckUi('pending',remoteVersion);
     }
-  }catch(e){/* Offline or Pages is still deploying: keep the current game running and retry later. */}
-  finally{updateCheckBusy=false}
+  }catch(e){
+    if(manual)renderUpdateCheckUi('error');
+  }finally{updateCheckBusy=false}
+}
+async function handleManualUpdateCheck(){
+  if(updateApplying)return;
+  if(updateAvailableVersion){await applyAvailableUpdate();return}
+  await checkForAppUpdate(true);
 }
 async function registerAppServiceWorker(){
   if(!('serviceWorker' in navigator)||!/^https?:$/.test(location.protocol))return;
@@ -1256,6 +1348,7 @@ function applyLanguage(){
  document.querySelectorAll('.tower-card').forEach(b=>{const role=b.querySelector('.tower-role');if(role){const k=b.dataset.tower;role.textContent=lang==='de'?({trump:'Raketen-Artillerie',jensen:'Verlangsamungs-Scan',elon:'Roboter-Schwarm'}[k]):({trump:'Missile Artillery',jensen:'Slowdown Scan',elon:'Robot Swarm'}[k])}});
  updateSoundButtons();
  if(updateAvailableVersion)showUpdateBanner(updateAvailableVersion);
+ else renderUpdateCheckUi();
 }
 
 let bestWaves={};try{bestWaves=JSON.parse(storageGet('jd35-best')||'{}')||{}}catch(e){bestWaves={}}
@@ -1662,6 +1755,7 @@ const menuActionRow=$('menu');if(menuActionRow){menuActionRow.style.pointerEvent
 
 $('languageSelect').value=lang;$('languageSelect').addEventListener('change',e=>setLanguage(e.target.value));
 $('settingsBtn').addEventListener('click',openSettings);$('menuSettingsBtn').addEventListener('click',openSettings);$('settingsClose').addEventListener('click',closeSettings);$('settingsOverlay').addEventListener('click',e=>{if(e.target===$('settingsOverlay'))closeSettings()});
+$('menuUpdateCheckBtn').addEventListener('click',handleManualUpdateCheck);$('settingsUpdateCheckBtn').addEventListener('click',handleManualUpdateCheck);
 $('settingsFaqBtn').addEventListener('click',()=>openFAQ(true));$('faqBtn').addEventListener('click',()=>openFAQ(false));$('faqClose').addEventListener('click',closeFAQ);$('faqOverlay').addEventListener('click',e=>{if(e.target===$('faqOverlay'))closeFAQ()});
 $('updateNowBtn').addEventListener('click',applyAvailableUpdate);$('soundBtn').addEventListener('click',toggleSound);$('upPower').addEventListener('click',()=>upgrade('power'));$('upSpeed').addEventListener('click',()=>upgrade('speed'));$('upRange').addEventListener('click',()=>upgrade('range'));$('targetBtn').addEventListener('click',()=>{if(!selectedTower||!towers.includes(selectedTower))return;const mode=cycleTargetMode(selectedTower),label=tr(mode==='STRONG'?'strong':mode==='LAST'?'last':'first');updateHud();setHint(label+' · '+tr(targetModeHintKey(mode)));toast(tr('target')+': '+label);saveSession(true);draw()});$('abilityBtn').addEventListener('click',()=>activateAbility(selectedTower));$('sellBtn').addEventListener('click',sellTower);
 $('waveBtn').addEventListener('click',beginWave);$('autoBtn').addEventListener('click',()=>{autoEnabled=!autoEnabled;if(!autoEnabled){autoCountdown=0;setHint(tr('autoDisabled'))}else if(waveCleared&&wave<maps[mapIndex].waves&&!paused){autoCountdown=0;beginWave()}else{autoCountdown=0;setHint(tr('autoEnabled'))}sfx('tap');updateHud();saveSession(true)});$('speedBtn').addEventListener('click',()=>{gameSpeed=gameSpeed===5?1:gameSpeed+1;sfx('tap');updateHud();saveSession(true)});$('pauseBtn').addEventListener('click',()=>{paused=!paused;if(paused){saveSession(true);sfx('save')}else{initAudio();sfx('tap')}setHint(paused?(lang==='de'?'Pause · Spielstand gespeichert.':'Paused · game saved.'):(lang==='de'?'Spiel fortgesetzt.':'Game resumed.'));updateHud();draw()});
